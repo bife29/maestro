@@ -4,6 +4,18 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versiona
 
 ## [Unreleased]
 
+### Alterado — slice 5c, redesign da wiki
+- Design system dark-first (`docs/stylesheets/extra.css`): hero com gradient mesh animado, glass cards, KPIs,
+  badges de nível, skeleton/reveal, respeito a `prefers-reduced-motion`; fontes Inter / JetBrains Mono.
+- Home reposicionada para três públicos (liderança/produto, engenharia/segurança, recrutadores) com tabela de
+  competências demonstradas.
+- Observatório: KPIs com contadores animados, cards por repositório com sparkline e leitura narrativa, mapa de
+  níveis, tendência mensal, PR flow (facet por linha no mobile), histórico com seleção na legenda; indicador
+  "ao vivo" (última/próxima rodada), auto-refresh do JSON a cada 10 min, re-render em troca de tema e resize.
+- Layout 100 % responsivo (validado em 1280 px e 390 px).
+
+## [0.1.0] — 2026-11-30
+
 ### Adicionado — slice 5b, Observatório público (SPEC-002)
 - Provider `github_public`: `DevOpsProvider` sobre a API REST pública do GitHub, somente leitura, token opcional,
   timeout/retry/backoff, cache em disco com TTL. Proxies DORA para open-source declarados (release → deploy com
@@ -17,9 +29,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versiona
   Pages) e `docs.yml` (publica em push de `docs/**`).
 - Seção `[observatory]` em `maestro.toml`; fábrica de provider na CLI por `devops.provider`.
 
-## [0.1.0] — 2026-11-25
-
-### Adicionado — Fases 0 e 1
+### Adicionado — Fases 0 e 1 (24–25/11/2026)
 - Esqueleto Clean Architecture (`domain` · `application` · `infrastructure` · `presentation`) verificado por
   import-linter; CI com ruff, mypy (strict no domínio), pytest + cobertura ≥ 85 %, gitleaks e pip-audit.
 - `maestro seed`: dataset sintético determinístico (6 repositórios `atlas-*`, 12 meses).
