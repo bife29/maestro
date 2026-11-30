@@ -38,8 +38,14 @@
 | T28 | 6 | Provider `github_rest` (PR, arquivos, diff, comentários; publish idempotente); teste com respostas gravadas | F-12 | Integração | 2 | Aberto | — |
 | T29 | 6 | Provider LLM `openai_compatible` (timeout/retry/custo); `bedrock` atrás de extra `[aws]` | F-12 | Integração | 1.5 | Aberto | — |
 | T30 | 6 | Demo real: `maestro review <PR de repo meu> --provider github` em dry-run; print na wiki; release `v0.2.0` | CA-06 | Integração | 0.5 | Aberto | — |
+| T31 | 5b | SPEC-002 (observatório público): proxies DORA para OSS, regras RN-09…RN-13, decisões D-06…D-09 | SPEC-002 | Decisão | 0.5 | Concluido | `specs/SPEC-002-observatorio-publico.md`, aprovado pelo dono em 30/11/2026 (custo zero, só Fable 5.1/Opus 5.5 nos agentes) |
+| T32 | 5b | `ObservatorySettings` em `config.py`; provider `github_public` (`urllib`, token opcional, timeout/retry, cache TTL, proxies: release→deploy com sha mediano, issue bug→incidente com atribuição a release, amostra de PRs com reviews; `author_id="anon"`) | F-13, RN-09, RN-12 | Codificação | 2 | Concluido | `infrastructure/config.py` (`ObservatorySettings`), `infrastructure/devops/github_public.py`; `tests/unit/test_github_public.py` (11 casos: proxies, anonimato, cache, retry, rate-limit, token) |
+| T33 | 5b | `application/observatory.py`: modelos pydantic do JSON (`schema_version`), `WriteObservatory` append-only com teto 104 e idempotência por data; `maestro observe [--end]`; fábrica de provider por `devops.provider` | F-14, RN-10, RN-13 | Codificação | 1 | Concluido | `application/observatory.py`, `presentation/cli/app.py` (`observe`, `_provider`); `tests/unit/test_observatory.py`, `tests/e2e/test_cli_observe.py` (CA-08) |
+| T34 | 5b | `mkdocs.yml` (Material, PT-BR), `docs/index.md`, `docs/observatorio.md` + `docs/javascripts/observatory.js` (Vega-Lite via CDN: níveis, tendência mensal, PR flow, histórico), `docs/governanca.md`, `docs/roadmap.md` | F-15, D-06 | Documentação | 1.5 | Concluido | `mkdocs build --strict` OK; página validada no navegador com o JSON real (30/11); `docs/stylesheets/extra.css` (vega-embed precisa de container com largura) |
+| T35 | 5b | `observe.yml` (cron seg 06:00 UTC + dispatch; histórico na branch `observatory`; build + deploy Pages) e `docs.yml` (push em `docs/**`); Pages com source "GitHub Actions" | F-16, RN-11 | Infra | 1 | Em Andamento | workflows criados; **pendente (Michel):** Settings → Pages → Source = GitHub Actions; 1º `workflow_dispatch` do `observe` para validar CA-10 |
+| T36 | 5b | Testes: provider com fake fetch (CA-09), `WriteObservatory` (CA-08), e2e `observe` sobre seed; gates verdes; primeira rodada real (`bife29/maestro`) comitada; README/CHANGELOG | CA-08…CA-11 | Teste | 1 | Concluido | ruff/mypy/import-linter verdes; pytest 39 passed, cobertura 94 %; `docs/data/observatory.json` com rodada real de 30/11 (`bife29/maestro` = low: sem release ainda); `CHANGELOG.md`, README (seção Observatório) |
 
-**Total estimado:** 28 h (8 h concluídas — Fases 0 e 1 concluídas em 24–25/11/2026).
+**Total estimado:** 35 h (8 h concluídas — Fases 0 e 1 concluídas em 24–25/11/2026; slice 5b iniciado em 30/11/2026).
 
 ## Pré-condições (fora do squad)
 
@@ -54,3 +60,4 @@
 
 - **24/11/2026 13:55** — pausa na Fase 1 (WIP em wip/fase-1).
 - **25/11/2026** — Fase 1 concluída e mesclada em main (PR #1, squash 6529f35, CI verde). Branch wip/fase-1 removida. Próximo: Fase 2 (T11–T13, base de conhecimento).
+- **30/11/2026** — Slice **5b — Observatório público** aberto (SPEC-002, T31–T36) em paralelo à Fase 2; motivação: tornar o projeto um organismo vivo (dados reais de repositórios públicos, página interativa, cron semanal) com custo de infra zero. T31–T34 e T36 concluídas no mesmo dia; T35 aguarda ação do dono (Pages → GitHub Actions; 1º dispatch). Observação: Material for MkDocs anuncia fim de vida em 05/2027 (sucessor Zensical) — reavaliar na Fase 5.

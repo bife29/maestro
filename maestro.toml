@@ -1,7 +1,7 @@
 # Configuração do Maestro. Valores podem ser sobrescritos por variáveis MAESTRO_<SECAO>__<CHAVE>.
 
 [devops]
-provider = "local"          # local | github | azure_devops
+provider = "local"          # local | github_public | (futuro) github | azure_devops
 data_dir = "data/local"
 
 [llm]
@@ -27,3 +27,24 @@ dir = "audit"
 default = 42
 repositories = 6
 months = 12
+
+# Observatório público (SPEC-002). Usado por `maestro observe` quando devops.provider = "github_public"
+# (o workflow observe.yml define MAESTRO_DEVOPS__PROVIDER=github_public). Só repositórios públicos.
+[observatory]
+repos = [
+  "bife29/maestro",
+  "fastapi/fastapi",
+  "pydantic/pydantic",
+  "astral-sh/ruff",
+  "squidfunk/mkdocs-material",
+  "encode/httpx",
+]
+months = 12
+max_prs = 40                # amostra de PRs por repositório (2 chamadas cada: detalhe + reviews)
+incident_labels = ["bug"]   # issue com essa label = incidente (proxy)
+cfr_attribution_days = 7    # bug aberto até N dias após uma release é atribuído a ela
+data_file = "docs/data/observatory.json"
+cache_dir = "data/local/cache/github"
+cache_ttl_hours = 6
+timeout_s = 20
+max_retries = 2

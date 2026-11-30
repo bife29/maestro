@@ -11,7 +11,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Clean Architecture](https://img.shields.io/badge/architecture-clean%20%7C%20import--linter-6f42c1)](specs/PLAN.md)
 
-> 🚧 **Em construção — Fases 0 e 1 de 6 concluídas.** Acompanhe o progresso em [`specs/TASKS.md`](specs/TASKS.md).
+> 🚧 **Em construção — Fases 0 e 1 de 6 concluídas; slice 5b (observatório público) em andamento.** Acompanhe o progresso em [`specs/TASKS.md`](specs/TASKS.md).
 
 </div>
 
@@ -43,6 +43,7 @@ maestro seed                      # 6 repositórios sintéticos, 12 meses, deter
 maestro metrics dora [--json]     # deploys/semana · lead time p50 · CFR · MTTR + nível Elite/High/Medium/Low
 maestro metrics pr-flow           # 1ª revisão p50 · ciclo · tamanho · retrabalho · % revisadas por IA
 maestro charts                    # PNGs: tendência DORA, distribuição de PR, heatmap de deploys, funil
+maestro observe [--end ISO]       # mede os repos de [observatory] e anexa a rodada a docs/data/observatory.json
 maestro doctor                    # checa Python, config e providers
 ```
 
@@ -62,7 +63,23 @@ maestro doctor                    # checa Python, config e providers
 | **Segurança de agentes** | prompt-injection suite, auditoria append-only, limites de custo/chamadas | 4 |
 | **Clean Architecture & qualidade** | `import-linter`, mypy strict no domínio, hypothesis, ruff, gitleaks, pip-audit | 0 |
 | **SDD — Spec-Driven Development** | [`specs/`](specs/) · [`AGENTS.md`](AGENTS.md) · `.github/agents` · `.github/instructions` | 0, 4 |
-| **Integrações plugáveis** | providers `local` · `github` · `azure_devops` · LLM `dry` · `openai_compatible` · `bedrock` | 6 |
+| **Integrações plugáveis** | providers `local` · `github_public` · `github` · `azure_devops` · LLM `dry` · `openai_compatible` · `bedrock` | 5b, 6 |
+| **Observatório público (dados reais)** | `infrastructure/devops/github_public.py` · `application/observatory.py` · `maestro observe` · [página Vega-Lite](https://bife29.github.io/maestro/observatorio/) · cron `observe.yml` | 5b |
+
+## Observatório público — o projeto que mede engenharia se mede em público
+
+Toda segunda-feira um GitHub Action roda `maestro observe` contra repositórios **open-source reais** (o próprio
+`bife29/maestro` e um conjunto curado: FastAPI, Pydantic, Ruff, mkdocs-material, httpx), anexa a rodada a um
+histórico append-only e publica **[gráficos interativos](https://bife29.github.io/maestro/observatorio/)** no
+GitHub Pages. Sem servidor, sem banco, sem credencial além do token efêmero do runner — **custo zero**.
+
+- Os proxies DORA para open-source (release = deploy, issue `bug` = incidente…) estão **declarados no JSON**
+  e explicados na página. Número sem contexto não é métrica.
+- **Métrica é de time, nunca de pessoa**: o provider descarta logins (`author_id = "anon"`); nenhum nome entra
+  no dado publicado.
+- Reproduza localmente: `MAESTRO_DEVOPS__PROVIDER=github_public maestro observe` (opcional `GITHUB_TOKEN`).
+
+Especificação: [`specs/SPEC-002-observatorio-publico.md`](specs/SPEC-002-observatorio-publico.md).
 
 ## Roadmap
 
@@ -70,6 +87,7 @@ maestro doctor                    # checa Python, config e providers
 |---|---|---|
 | 0 | Fundação: esqueleto Clean Arch, CI, qualidade, specs | ✅ 24/11 |
 | 1 | `seed` · `metrics dora` · `metrics pr-flow` · `charts` · `demo` — cobertura 95% | ✅ 25/11 |
+| 5b | **Observatório público**: provider `github_public` · `observe` · página Vega-Lite · cron semanal (custo zero) | 🚧 30/11 |
 | 2 | `kb index/ask/status/note` | ⏳ |
 | 3 | `mcp serve` (6 tools, allow-list, audit) | ⏳ |
 | 4 | `review` — agente de code review governado | ⏳ |

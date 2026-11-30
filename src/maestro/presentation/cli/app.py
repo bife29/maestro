@@ -17,10 +17,13 @@ from rich.table import Table
 from maestro import __version__
 from maestro.application.charts import RenderCharts
 from maestro.application.metrics import ComputeDora, ComputePrFlow
+from maestro.application.observatory import WriteObservatory
 from maestro.application.seed import GenerateSeed
 from maestro.domain.metrics import DoraLevel
+from maestro.domain.ports import DevOpsProvider
 from maestro.infrastructure.charts.matplotlib_png import MatplotlibChartRenderer
 from maestro.infrastructure.config import Settings, load_settings
+from maestro.infrastructure.devops.github_public import GitHubPublicOptions, GitHubPublicProvider
 from maestro.infrastructure.devops.local_json import LocalJsonDatasetWriter, LocalJsonProvider
 
 ConfigOption = Annotated[Path, typer.Option("--config", "-c", help="Config file (TOML).")]
@@ -50,8 +53,25 @@ app.add_typer(metrics_app, name="metrics")
 console = Console()
 
 
-def _provider(settings: Settings) -> LocalJsonProvider:
-    return LocalJsonProvider(settings.devops.data_dir)
+def _provider(settings: Settings) -> DevOpsProvider:
+    if settings.devops.provider == "github_public":
+        o = settings.observatory
+        return GitHubPublicProvider(
+            GitHubPublicOptions(
+                repos=tuple(o.repos),
+                max_prs=o.max_prs,
+                incident_labels=tuple(o.incident_labels),
+                cfr_attribution_days=o.cfr_attribution_days,
+                cache_dir=o.cache_dir,
+                cache_ttl_hours=o.cache_ttl_hours,
+                timeout_s=o.timeout_s,
+                max_retries=o.max_retries,
+            )
+        )
+    if settings.devops.provider == "local":
+        return LocalJsonProvider(settings.devops.data_dir)
+    msg = f"Unknown devops.provider {settings.devops.provider!r} (expected 'local' or 'github_public')."
+    raise typer.BadParameter(msg)
 
 
 def _fmt(value: float | None, suffix: str = "", digits: int = 1) -> str:
@@ -199,6 +219,31 @@ def demo(config: ConfigOption = Path("maestro.toml")) -> None:
 
 
 @app.command()
+def observe(
+    config: ConfigOption = Path("maestro.toml"),
+    months: Annotated[
+        int | None, typer.Option("--months", "-m", min=1, max=36, help="Window (default from config).")
+    ] = None,
+    end: Annotated[
+        datetime | None,
+        typer.Option("--end", help="End of the analysis window (ISO). Default: now (UTC)."),
+    ] = None,
+    out: Annotated[Path | None, typer.Option("--out", "-o", help="JSON history file.")] = None,
+) -> None:
+    """Measure the configured repositories and append one run to the public observatory JSON (SPEC-002)."""
+    settings = load_settings(config)
+    end_at = (end or datetime.now(UTC)).replace(tzinfo=end.tzinfo if end and end.tzinfo else UTC)
+    history = WriteObservatory(
+        _provider(settings), out or settings.observatory.data_file, settings.devops.provider
+    ).execute(end=end_at, months=months or settings.observatory.months, now=end_at if end else None)
+    run = history.runs[-1]
+    console.print(f"[green]✓[/] run {run.run_date} → [bold]{out or settings.observatory.data_file}[/]")
+    console.print(f"   repositories={len(run.repositories)} runs={len(history.runs)}")
+    for snap in run.repositories:
+        console.print(f"   {snap.repository:40s} overall {_level(DoraLevel(snap.dora.overall_level))}")
+
+
+@app.command()
 def version() -> None:
     """Show the installed version."""
     console.print(f"maestro [bold]{__version__}[/bold]")
@@ -226,6 +271,11 @@ def doctor(config: ConfigOption = Path("maestro.toml")) -> None:
         "audit.dir",
         str(settings.audit.dir),
         "✅" if settings.audit.dir.exists() else "— created on first write",
+    )
+    table.add_row(
+        "observatory",
+        f"{len(settings.observatory.repos)} repos → {settings.observatory.data_file}",
+        "✅" if settings.observatory.data_file.exists() else "— run `maestro observe`",
     )
     console.print(table)
 
