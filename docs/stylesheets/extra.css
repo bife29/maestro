@@ -1,0 +1,27 @@
+/* Vega-Lite `width: "container"` needs a sized container; vega-embed defaults to inline-block (width 0). */
+.vega-embed {
+  display: block;
+  width: 100%;
+}
+#obs-levels,
+#obs-trend,
+#obs-prflow,
+#obs-history {
+  width: 100%;
+  min-height: 2rem;
+  margin: 0.5rem 0 1.5rem;
+  overflow-x: auto;
+}
+.obs-toolbar,
+label[for="obs-repo"] {
+  font-weight: 600;
+}
+#obs-run,
+#obs-repo {
+  font: inherit;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.2rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}

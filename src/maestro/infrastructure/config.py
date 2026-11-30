@@ -52,6 +52,21 @@ class SeedSettings(BaseModel):
     months: int = 12
 
 
+class ObservatorySettings(BaseModel):
+    """Public observatory (SPEC-002): which public repositories to measure and where the history lives."""
+
+    repos: list[str] = Field(default_factory=lambda: ["bife29/maestro"])
+    months: int = 12
+    max_prs: int = 40
+    incident_labels: list[str] = Field(default_factory=lambda: ["bug"])
+    cfr_attribution_days: int = 7
+    data_file: Path = Path("docs/data/observatory.json")
+    cache_dir: Path = Path("data/local/cache/github")
+    cache_ttl_hours: int = 6
+    timeout_s: int = 20
+    max_retries: int = 2
+
+
 class Settings(BaseSettings):
     """Precedence (highest first): explicit kwargs → environment → TOML file → defaults."""
 
@@ -63,6 +78,7 @@ class Settings(BaseSettings):
     kb: KBSettings = KBSettings()
     audit: AuditSettings = AuditSettings()
     seed: SeedSettings = SeedSettings()
+    observatory: ObservatorySettings = ObservatorySettings()
 
     @classmethod
     def settings_customise_sources(

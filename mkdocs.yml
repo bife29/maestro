@@ -1,0 +1,71 @@
+site_name: Maestro
+site_description: AI-native engineering management toolkit — MCP · RAG · agents · DORA
+site_url: https://bife29.github.io/maestro/
+repo_url: https://github.com/bife29/maestro
+repo_name: bife29/maestro
+edit_uri: ""
+copyright: Michel Bueno · MIT
+
+theme:
+  name: material
+  language: pt-BR
+  icon:
+    logo: material/music-clef-treble
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+
+nav:
+  - Início: index.md
+  - Observatório: observatorio.md
+  - Governança: governanca.md
+  - Roadmap: roadmap.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/vega@5
+  - https://cdn.jsdelivr.net/npm/vega-lite@5
+  - https://cdn.jsdelivr.net/npm/vega-embed@6
+  - javascripts/observatory.js
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/bife29/maestro
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/michel-bueno-9309b712b
