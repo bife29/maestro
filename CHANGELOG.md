@@ -9,7 +9,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versiona
 - `infrastructure/kb/sqlite_fts5.py`: `KnowledgeStore` em SQLite FTS5 (BM25, sem embeddings), indexação idempotente por hash, melhor trecho por documento, filtros por projeto/tema.
 - `infrastructure/kb/markdown_source.py`: carga de Markdown com front-matter (`project`, `topic`, `updated`, `tags`) sem dependência de YAML.
 - `application/seed_docs.py`: 40 documentos sintéticos determinísticos (ADRs, runbooks, post-mortems, padrão Python, baseline de segurança, glossário); `maestro seed` passa a escrevê-los.
-- CLI `maestro kb index | ask | status | note`; `demo` encadeia a KB; `doctor` mostra a KB.
+- CLI `maestro kb index | ask | status | note | export`; `demo` encadeia a KB; `doctor` mostra a KB.
+- Wiki: página **Base de conhecimento** com busca BM25 no navegador (MiniSearch) sobre `docs/data/kb.json`,
+  exportado pela CLI e regenerado a cada deploy; filtros por projeto/tema, citação de fonte, equivalente na CLI.
 
 ### Alterado — slice 5c, redesign da wiki
 - Design system dark-first (`docs/stylesheets/extra.css`): hero com gradient mesh animado, glass cards, KPIs,

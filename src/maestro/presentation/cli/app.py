@@ -16,7 +16,13 @@ from rich.table import Table
 
 from maestro import __version__
 from maestro.application.charts import RenderCharts
-from maestro.application.kb import AddNote, AskKnowledgeBase, IndexKnowledgeBase, KnowledgeBaseStatus
+from maestro.application.kb import (
+    AddNote,
+    AskKnowledgeBase,
+    ExportKnowledgeBase,
+    IndexKnowledgeBase,
+    KnowledgeBaseStatus,
+)
 from maestro.application.metrics import ComputeDora, ComputePrFlow
 from maestro.application.observatory import WriteObservatory
 from maestro.application.seed import GenerateSeed
@@ -319,6 +325,19 @@ def kb_status(config: ConfigOption = Path("maestro.toml")) -> None:
         t = topics[i] if i < len(topics) else ("", "")
         table.add_row(p[0], str(p[1]) if p[0] else "", t[0], str(t[1]) if t[0] else "")
     console.print(table)
+
+
+@kb_app.command("export")
+def kb_export(
+    config: ConfigOption = Path("maestro.toml"),
+    out: Annotated[Path, typer.Option("--out", "-o", help="Static JSON for the wiki.")] = Path(
+        "docs/data/kb.json"
+    ),
+) -> None:
+    """Export documents + chunks as JSON so the wiki page can search the corpus in the browser."""
+    source, _ = _kb(load_settings(config))
+    r = ExportKnowledgeBase(source).execute(out)
+    console.print(f"[green]✓[/] {r['documents']} documents · {r['chunks']} chunks → [bold]{out}[/]")
 
 
 @kb_app.command("note")

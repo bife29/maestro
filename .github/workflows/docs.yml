@@ -49,6 +49,11 @@ jobs:
             echo "no history branch — using the JSON committed in main"
           fi
 
+      - name: Export knowledge base for the wiki (synthetic corpus, regenerated every build)
+        run: |
+          maestro seed
+          maestro kb export --out docs/data/kb.json
+
       - name: Build site
         run: mkdocs build --strict
 

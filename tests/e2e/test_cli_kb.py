@@ -67,3 +67,10 @@ def test_kb_flow(tmp_path: Path) -> None:
     assert note.exit_code == 0 and "1 document(s) re-indexed" in note.output
     found = runner.invoke(app, ["kb", "ask", "OIDC backoffice", "--config", str(cfg), "--json"])
     assert "idp-do-backoffice" in found.output
+
+    out = tmp_path / "site" / "kb.json"
+    exported = runner.invoke(app, ["kb", "export", "--config", str(cfg), "--out", str(out)])
+    assert exported.exit_code == 0 and out.exists()
+    payload = json.loads(out.read_text(encoding="utf-8"))
+    assert payload["schema_version"] == 1 and len(payload["documents"]) == 41
+    assert {"id", "path", "title", "heading", "project", "topic", "text"} <= set(payload["chunks"][0])

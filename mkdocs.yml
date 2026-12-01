@@ -45,6 +45,7 @@ theme:
 nav:
   - Início: index.md
   - Observatório: observatorio.md
+  - Base de conhecimento: conhecimento.md
   - Governança: governanca.md
   - Roadmap: roadmap.md
 
@@ -68,7 +69,9 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/vega@5
   - https://cdn.jsdelivr.net/npm/vega-lite@5
   - https://cdn.jsdelivr.net/npm/vega-embed@6
+  - https://cdn.jsdelivr.net/npm/minisearch@7/dist/umd/index.min.js
   - javascripts/observatory.js
+  - javascripts/kb.js
 
 extra_css:
   - stylesheets/extra.css

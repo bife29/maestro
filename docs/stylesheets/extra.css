@@ -232,7 +232,24 @@
 /* ── Tabela de proxies ─────────────────────────────────────────────────────── */
 .md-typeset .mx-table-wrap { overflow-x: auto; border-radius: var(--mx-radius-sm); border: 1px solid var(--mx-border); }
 .md-typeset .mx-table-wrap table { margin: 0; border: 0; }
-
+/* ── Base de conhecimento (busca) ───────────────────────────────────────────────── */
+.mx-search { display: grid; grid-template-columns: 1fr auto auto; gap: 0.5rem; margin: 0 0 0.6rem; }
+.mx-input {
+  font: inherit; font-size: 0.95rem; padding: 0.7rem 1rem; border-radius: 999px; width: 100%;
+  border: 1px solid var(--mx-border); background: var(--mx-surface-strong); color: var(--mx-text);
+  outline: none; transition: box-shadow 0.2s var(--mx-ease), border-color 0.2s var(--mx-ease);
+}
+.mx-input:focus { border-color: var(--mx-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--mx-accent) 22%, transparent); }
+.mx-results { display: grid; gap: 0.7rem; margin-top: 0.6rem; }
+.mx-hit { padding: 0.9rem 1rem; }
+.mx-hit-head { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 0.4rem; }
+.mx-hit-rank { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: inline-grid; place-items: center; font-size: 0.75rem; font-weight: 800; color: #fff; background: linear-gradient(120deg, var(--mx-accent), var(--mx-accent-3)); }
+.mx-hit-title { font-weight: 700; font-size: 0.92rem; }
+.mx-hit-sub { font-size: 0.72rem; color: var(--mx-muted); margin-top: 0.1rem; }
+.md-typeset .mx-hit-text { margin: 0.2rem 0 0.4rem; font-size: 0.82rem; line-height: 1.5; }
+.mx-hit-src { font-size: 0.7rem; color: var(--mx-muted); font-family: var(--mx-mono); }
+.md-typeset .mx-hit mark { background: color-mix(in srgb, var(--mx-accent) 25%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+@media (max-width: 44.9em) { .mx-search { grid-template-columns: 1fr; } }
 /* ── Mobile ────────────────────────────────────────────────────────────────── */
 @media (max-width: 44.9em) {
   .mx-hero { padding: 1.3rem 1.1rem; border-radius: var(--mx-radius); }

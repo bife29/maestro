@@ -1,0 +1,1884 @@
+{
+"schema_version": 1,
+"generated_at": "2026-12-01T21:25:08.671040+00:00",
+"documents": [
+{
+"path": "adr/ADR-001.md",
+"title": "ADR-001 — Idempotency key obrigatória em POST de pagamento",
+"project": "atlas-payments-api",
+"topic": "arquitetura",
+"updated": "2026-04-09",
+"tags": [
+"adr",
+"payments"
+]
+},
+{
+"path": "adr/ADR-002.md",
+"title": "ADR-002 — Outbox transacional para eventos do ledger",
+"project": "atlas-ledger-worker",
+"topic": "arquitetura",
+"updated": "2026-02-13",
+"tags": [
+"adr",
+"payments"
+]
+},
+{
+"path": "adr/ADR-003.md",
+"title": "ADR-003 — Feature flags por tenant no onboarding",
+"project": "atlas-onboarding-web",
+"topic": "arquitetura",
+"updated": "2026-04-02",
+"tags": [
+"adr",
+"growth"
+]
+},
+{
+"path": "adr/ADR-004.md",
+"title": "ADR-004 — Dead-letter queue com reprocessamento manual",
+"project": "atlas-notifications-consumer",
+"topic": "arquitetura",
+"updated": "2026-04-09",
+"tags": [
+"adr",
+"platform"
+]
+},
+{
+"path": "adr/ADR-005.md",
+"title": "ADR-005 — Modelo de risco versionado e avaliado offline",
+"project": "atlas-risk-engine",
+"topic": "arquitetura",
+"updated": "2026-03-11",
+"tags": [
+"adr",
+"risk"
+]
+},
+{
+"path": "adr/ADR-006.md",
+"title": "ADR-006 — Segredos exclusivamente no cofre; nada em variável de pipeline",
+"project": "atlas-platform-infra",
+"topic": "arquitetura",
+"updated": "2026-01-30",
+"tags": [
+"adr",
+"platform"
+]
+},
+{
+"path": "adr/ADR-007.md",
+"title": "ADR-007 — Autorização por recurso no serviço, não só no gateway",
+"project": "atlas-payments-api",
+"topic": "arquitetura",
+"updated": "2026-08-21",
+"tags": [
+"adr",
+"payments"
+]
+},
+{
+"path": "adr/ADR-008.md",
+"title": "ADR-008 — Deploy somente por Kubernetes; VMs legadas congeladas",
+"project": "atlas-platform-infra",
+"topic": "arquitetura",
+"updated": "2026-08-24",
+"tags": [
+"adr",
+"platform"
+]
+},
+{
+"path": "geral/01.md",
+"title": "Glossário de entrega",
+"project": "atlas",
+"topic": "glossario",
+"updated": "2026-11-02",
+"tags": [
+"geral"
+]
+},
+{
+"path": "geral/02.md",
+"title": "Como pedir revisão de código",
+"project": "atlas",
+"topic": "processo",
+"updated": "2026-10-27",
+"tags": [
+"geral"
+]
+},
+{
+"path": "geral/03.md",
+"title": "Ambientes",
+"project": "atlas",
+"topic": "processo",
+"updated": "2026-09-11",
+"tags": [
+"geral"
+]
+},
+{
+"path": "geral/04.md",
+"title": "Donos por serviço",
+"project": "atlas",
+"topic": "equipe",
+"updated": "2026-11-23",
+"tags": [
+"geral"
+]
+},
+{
+"path": "padrao/python-01.md",
+"title": "Padrão arquitetural Python — Camadas e dependências",
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"updated": "2026-08-03",
+"tags": [
+"padrao",
+"python"
+]
+},
+{
+"path": "padrao/python-02.md",
+"title": "Padrão arquitetural Python — Configuração e segredos",
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"updated": "2026-06-12",
+"tags": [
+"padrao",
+"python"
+]
+},
+{
+"path": "padrao/python-03.md",
+"title": "Padrão arquitetural Python — Logs",
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"updated": "2026-05-21",
+"tags": [
+"padrao",
+"python"
+]
+},
+{
+"path": "padrao/python-04.md",
+"title": "Padrão arquitetural Python — Tratamento de erro",
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"updated": "2026-06-22",
+"tags": [
+"padrao",
+"python"
+]
+},
+{
+"path": "padrao/python-05.md",
+"title": "Padrão arquitetural Python — Banco de dados",
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"updated": "2026-06-13",
+"tags": [
+"padrao",
+"python"
+]
+},
+{
+"path": "padrao/python-06.md",
+"title": "Padrão arquitetural Python — Testes",
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"updated": "2026-10-17",
+"tags": [
+"padrao",
+"python"
+]
+},
+{
+"path": "post-mortems/PM-01.md",
+"title": "Post-mortem — Pagamentos duplicados em retry (SEV2)",
+"project": "atlas-payments-api",
+"topic": "incidente",
+"updated": "2026-09-15",
+"tags": [
+"post-mortem",
+"payments"
+]
+},
+{
+"path": "post-mortems/PM-02.md",
+"title": "Post-mortem — Fila bloqueada por mensagem malformada (SEV2)",
+"project": "atlas-notifications-consumer",
+"topic": "incidente",
+"updated": "2026-10-11",
+"tags": [
+"post-mortem",
+"platform"
+]
+},
+{
+"path": "post-mortems/PM-03.md",
+"title": "Post-mortem — Rotação de chave derrubou login por 2 dias (SEV1)",
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"updated": "2026-02-24",
+"tags": [
+"post-mortem",
+"platform"
+]
+},
+{
+"path": "post-mortems/PM-04.md",
+"title": "Post-mortem — Onboarding sem login após mudança no WAF (SEV2)",
+"project": "atlas-onboarding-web",
+"topic": "incidente",
+"updated": "2025-12-06",
+"tags": [
+"post-mortem",
+"growth"
+]
+},
+{
+"path": "post-mortems/PM-05.md",
+"title": "Post-mortem — Modelo novo aprovou 3x mais propostas (SEV1)",
+"project": "atlas-risk-engine",
+"topic": "incidente",
+"updated": "2026-01-06",
+"tags": [
+"post-mortem",
+"risk"
+]
+},
+{
+"path": "post-mortems/PM-06.md",
+"title": "Post-mortem — Eventos perdidos durante indisponibilidade do broker (SEV2)",
+"project": "atlas-ledger-worker",
+"topic": "incidente",
+"updated": "2026-11-05",
+"tags": [
+"post-mortem",
+"payments"
+]
+},
+{
+"path": "post-mortems/PM-07.md",
+"title": "Post-mortem — Deploy de código de 2024 pela release legada (SEV2)",
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"updated": "2026-01-26",
+"tags": [
+"post-mortem",
+"platform"
+]
+},
+{
+"path": "post-mortems/PM-08.md",
+"title": "Post-mortem — Login interno aceitando qualquer senha (SEV1)",
+"project": "atlas-payments-api",
+"topic": "incidente",
+"updated": "2026-05-08",
+"tags": [
+"post-mortem",
+"payments"
+]
+},
+{
+"path": "runbooks/RB-01.md",
+"title": "Runbook — Rotação de credencial do gateway de pagamentos",
+"project": "atlas-payments-api",
+"topic": "operacao",
+"updated": "2026-03-09",
+"tags": [
+"runbook",
+"payments"
+]
+},
+{
+"path": "runbooks/RB-02.md",
+"title": "Runbook — Fila de outbox crescendo",
+"project": "atlas-ledger-worker",
+"topic": "operacao",
+"updated": "2026-03-28",
+"tags": [
+"runbook",
+"payments"
+]
+},
+{
+"path": "runbooks/RB-03.md",
+"title": "Runbook — Login do onboarding falhando por CORS",
+"project": "atlas-onboarding-web",
+"topic": "operacao",
+"updated": "2026-01-08",
+"tags": [
+"runbook",
+"growth"
+]
+},
+{
+"path": "runbooks/RB-04.md",
+"title": "Runbook — Reprocessar mensagens da DLQ",
+"project": "atlas-notifications-consumer",
+"topic": "operacao",
+"updated": "2026-01-16",
+"tags": [
+"runbook",
+"platform"
+]
+},
+{
+"path": "runbooks/RB-05.md",
+"title": "Runbook — Promover nova versão do modelo",
+"project": "atlas-risk-engine",
+"topic": "operacao",
+"updated": "2026-08-23",
+"tags": [
+"runbook",
+"risk"
+]
+},
+{
+"path": "runbooks/RB-06.md",
+"title": "Runbook — Incidente de chave IAM revogada",
+"project": "atlas-platform-infra",
+"topic": "operacao",
+"updated": "2026-10-09",
+"tags": [
+"runbook",
+"platform"
+]
+},
+{
+"path": "runbooks/RB-07.md",
+"title": "Runbook — Checklist de GMUD para release com migration",
+"project": "atlas-payments-api",
+"topic": "operacao",
+"updated": "2026-04-12",
+"tags": [
+"runbook",
+"payments"
+]
+},
+{
+"path": "runbooks/RB-08.md",
+"title": "Runbook — Publicar nova versão do app",
+"project": "atlas-onboarding-web",
+"topic": "operacao",
+"updated": "2026-06-24",
+"tags": [
+"runbook",
+"growth"
+]
+},
+{
+"path": "seguranca/baseline-01.md",
+"title": "Baseline de segurança — Autenticação e autorização",
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"updated": "2026-06-20",
+"tags": [
+"seguranca",
+"baseline"
+]
+},
+{
+"path": "seguranca/baseline-02.md",
+"title": "Baseline de segurança — Segredos",
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"updated": "2026-11-23",
+"tags": [
+"seguranca",
+"baseline"
+]
+},
+{
+"path": "seguranca/baseline-03.md",
+"title": "Baseline de segurança — Entrada de dados",
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"updated": "2026-07-14",
+"tags": [
+"seguranca",
+"baseline"
+]
+},
+{
+"path": "seguranca/baseline-04.md",
+"title": "Baseline de segurança — Dependências",
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"updated": "2026-11-10",
+"tags": [
+"seguranca",
+"baseline"
+]
+},
+{
+"path": "seguranca/baseline-05.md",
+"title": "Baseline de segurança — Transporte e rede",
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"updated": "2026-11-11",
+"tags": [
+"seguranca",
+"baseline"
+]
+},
+{
+"path": "seguranca/baseline-06.md",
+"title": "Baseline de segurança — Agentes de IA",
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"updated": "2026-11-17",
+"tags": [
+"seguranca",
+"baseline"
+]
+}
+],
+"chunks": [
+{
+"id": "6c433241cc8b1efb",
+"path": "adr/ADR-001.md",
+"title": "ADR-001 — Idempotency key obrigatória em POST de pagamento",
+"heading": "ADR-001 — Idempotency key obrigatória em POST de pagamento",
+"position": 0,
+"project": "atlas-payments-api",
+"topic": "arquitetura",
+"text": "**Status:** aceito · **Time:** payments · **Serviço:** `atlas-payments-api`"
+},
+{
+"id": "572551ab686899e4",
+"path": "adr/ADR-001.md",
+"title": "ADR-001 — Idempotency key obrigatória em POST de pagamento",
+"heading": "Contexto",
+"position": 1,
+"project": "atlas-payments-api",
+"topic": "arquitetura",
+"text": "Pagamentos duplicados em retry de cliente."
+},
+{
+"id": "9640df3f1b6b5b61",
+"path": "adr/ADR-001.md",
+"title": "ADR-001 — Idempotency key obrigatória em POST de pagamento",
+"heading": "Decisão",
+"position": 2,
+"project": "atlas-payments-api",
+"topic": "arquitetura",
+"text": "Toda rota POST que cria transação exige header `Idempotency-Key`; a chave é persistida por 24 h com o hash do corpo; corpo diferente com a mesma chave devolve 422."
+},
+{
+"id": "2c5f0a0726bda402",
+"path": "adr/ADR-001.md",
+"title": "ADR-001 — Idempotency key obrigatória em POST de pagamento",
+"heading": "Consequências",
+"position": 3,
+"project": "atlas-payments-api",
+"topic": "arquitetura",
+"text": "Clientes antigos precisam de adaptação; a tabela de chaves cresce ~2 GB/mês e é expurgada por job diário."
+},
+{
+"id": "689e59a09f2ca54e",
+"path": "adr/ADR-002.md",
+"title": "ADR-002 — Outbox transacional para eventos do ledger",
+"heading": "ADR-002 — Outbox transacional para eventos do ledger",
+"position": 0,
+"project": "atlas-ledger-worker",
+"topic": "arquitetura",
+"text": "**Status:** aceito · **Time:** payments · **Serviço:** `atlas-ledger-worker`"
+},
+{
+"id": "4ea0eeb0b4056131",
+"path": "adr/ADR-002.md",
+"title": "ADR-002 — Outbox transacional para eventos do ledger",
+"heading": "Contexto",
+"position": 1,
+"project": "atlas-ledger-worker",
+"topic": "arquitetura",
+"text": "Eventos publicados após commit se perdiam quando o broker caía."
+},
+{
+"id": "7b66048280675f3e",
+"path": "adr/ADR-002.md",
+"title": "ADR-002 — Outbox transacional para eventos do ledger",
+"heading": "Decisão",
+"position": 2,
+"project": "atlas-ledger-worker",
+"topic": "arquitetura",
+"text": "Escrita do evento na tabela `outbox` na mesma transação do lançamento; relay publica e marca como enviado; consumidores são idempotentes."
+},
+{
+"id": "ef689c7d39f9cfbb",
+"path": "adr/ADR-002.md",
+"title": "ADR-002 — Outbox transacional para eventos do ledger",
+"heading": "Consequências",
+"position": 3,
+"project": "atlas-ledger-worker",
+"topic": "arquitetura",
+"text": "Latência de publicação sobe ~300 ms; exige monitor de fila de outbox."
+},
+{
+"id": "ae9578dfdbe60f69",
+"path": "adr/ADR-003.md",
+"title": "ADR-003 — Feature flags por tenant no onboarding",
+"heading": "ADR-003 — Feature flags por tenant no onboarding",
+"position": 0,
+"project": "atlas-onboarding-web",
+"topic": "arquitetura",
+"text": "**Status:** aceito · **Time:** growth · **Serviço:** `atlas-onboarding-web`"
+},
+{
+"id": "f90a2447fb31db1f",
+"path": "adr/ADR-003.md",
+"title": "ADR-003 — Feature flags por tenant no onboarding",
+"heading": "Contexto",
+"position": 1,
+"project": "atlas-onboarding-web",
+"topic": "arquitetura",
+"text": "Lançamentos parciais exigiam deploy separado por parceiro."
+},
+{
+"id": "6183dd203a1bc563",
+"path": "adr/ADR-003.md",
+"title": "ADR-003 — Feature flags por tenant no onboarding",
+"heading": "Decisão",
+"position": 2,
+"project": "atlas-onboarding-web",
+"topic": "arquitetura",
+"text": "Flags avaliadas no backend por `tenant_id`, cacheadas 60 s; o front recebe só o resultado booleano."
+},
+{
+"id": "24bef4231852ad6f",
+"path": "adr/ADR-003.md",
+"title": "ADR-003 — Feature flags por tenant no onboarding",
+"heading": "Consequências",
+"position": 3,
+"project": "atlas-onboarding-web",
+"topic": "arquitetura",
+"text": "Flag esquecida vira dívida; revisão trimestral obrigatória."
+},
+{
+"id": "f0bc01674a33a48c",
+"path": "adr/ADR-004.md",
+"title": "ADR-004 — Dead-letter queue com reprocessamento manual",
+"heading": "ADR-004 — Dead-letter queue com reprocessamento manual",
+"position": 0,
+"project": "atlas-notifications-consumer",
+"topic": "arquitetura",
+"text": "**Status:** aceito · **Time:** platform · **Serviço:** `atlas-notifications-consumer`"
+},
+{
+"id": "707d75e150ddddbc",
+"path": "adr/ADR-004.md",
+"title": "ADR-004 — Dead-letter queue com reprocessamento manual",
+"heading": "Contexto",
+"position": 1,
+"project": "atlas-notifications-consumer",
+"topic": "arquitetura",
+"text": "Mensagens inválidas bloqueavam a fila principal."
+},
+{
+"id": "f5a78433b51dfcaa",
+"path": "adr/ADR-004.md",
+"title": "ADR-004 — Dead-letter queue com reprocessamento manual",
+"heading": "Decisão",
+"position": 2,
+"project": "atlas-notifications-consumer",
+"topic": "arquitetura",
+"text": "Após 5 tentativas com backoff exponencial a mensagem vai para `*.dlq`; reprocessamento só via comando com `--confirm`."
+},
+{
+"id": "240af5be886289cb",
+"path": "adr/ADR-004.md",
+"title": "ADR-004 — Dead-letter queue com reprocessamento manual",
+"heading": "Consequências",
+"position": 3,
+"project": "atlas-notifications-consumer",
+"topic": "arquitetura",
+"text": "Operação precisa olhar a DLQ; alerta quando > 50 mensagens."
+},
+{
+"id": "1aac1599c1b07cac",
+"path": "adr/ADR-005.md",
+"title": "ADR-005 — Modelo de risco versionado e avaliado offline",
+"heading": "ADR-005 — Modelo de risco versionado e avaliado offline",
+"position": 0,
+"project": "atlas-risk-engine",
+"topic": "arquitetura",
+"text": "**Status:** aceito · **Time:** risk · **Serviço:** `atlas-risk-engine`"
+},
+{
+"id": "d4e55e0cad26a3d0",
+"path": "adr/ADR-005.md",
+"title": "ADR-005 — Modelo de risco versionado e avaliado offline",
+"heading": "Contexto",
+"position": 1,
+"project": "atlas-risk-engine",
+"topic": "arquitetura",
+"text": "Trocas de modelo em produção sem comparação prévia."
+},
+{
+"id": "54be552c242e0e55",
+"path": "adr/ADR-005.md",
+"title": "ADR-005 — Modelo de risco versionado e avaliado offline",
+"heading": "Decisão",
+"position": 2,
+"project": "atlas-risk-engine",
+"topic": "arquitetura",
+"text": "Todo modelo tem versão semântica; promoção exige relatório de backtest aprovado por duas pessoas."
+},
+{
+"id": "2a62a4234b718a60",
+"path": "adr/ADR-005.md",
+"title": "ADR-005 — Modelo de risco versionado e avaliado offline",
+"heading": "Consequências",
+"position": 3,
+"project": "atlas-risk-engine",
+"topic": "arquitetura",
+"text": "Ciclo de entrega do modelo mais longo (≥ 1 semana)."
+},
+{
+"id": "083ab4d418207d7e",
+"path": "adr/ADR-006.md",
+"title": "ADR-006 — Segredos exclusivamente no cofre; nada em variável de pipeline",
+"heading": "ADR-006 — Segredos exclusivamente no cofre; nada em variável de pipeline",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "arquitetura",
+"text": "**Status:** aceito · **Time:** platform · **Serviço:** `atlas-platform-infra`"
+},
+{
+"id": "bcb9ab435fde77cf",
+"path": "adr/ADR-006.md",
+"title": "ADR-006 — Segredos exclusivamente no cofre; nada em variável de pipeline",
+"heading": "Contexto",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "arquitetura",
+"text": "Rotação de chave quebrou três serviços porque a chave vivia em três lugares."
+},
+{
+"id": "b825ffbc7a3958d6",
+"path": "adr/ADR-006.md",
+"title": "ADR-006 — Segredos exclusivamente no cofre; nada em variável de pipeline",
+"heading": "Decisão",
+"position": 2,
+"project": "atlas-platform-infra",
+"topic": "arquitetura",
+"text": "Fonte única de segredo no cofre; pipeline só referencia; manifesto usa `secretKeyRef`; rotação é operação de rotina com runbook."
+},
+{
+"id": "0ac25eb3df574c32",
+"path": "adr/ADR-006.md",
+"title": "ADR-006 — Segredos exclusivamente no cofre; nada em variável de pipeline",
+"heading": "Consequências",
+"position": 3,
+"project": "atlas-platform-infra",
+"topic": "arquitetura",
+"text": "Migração de ~40 variáveis; custo de operação do cofre."
+},
+{
+"id": "b44a926b5c2424ab",
+"path": "adr/ADR-007.md",
+"title": "ADR-007 — Autorização por recurso no serviço, não só no gateway",
+"heading": "ADR-007 — Autorização por recurso no serviço, não só no gateway",
+"position": 0,
+"project": "atlas-payments-api",
+"topic": "arquitetura",
+"text": "**Status:** aceito · **Time:** payments · **Serviço:** `atlas-payments-api`"
+},
+{
+"id": "21694a24781ac426",
+"path": "adr/ADR-007.md",
+"title": "ADR-007 — Autorização por recurso no serviço, não só no gateway",
+"heading": "Contexto",
+"position": 1,
+"project": "atlas-payments-api",
+"topic": "arquitetura",
+"text": "Gateway valida token mas não sabe se o cliente pode operar a conta X."
+},
+{
+"id": "35f45db358bf2402",
+"path": "adr/ADR-007.md",
+"title": "ADR-007 — Autorização por recurso no serviço, não só no gateway",
+"heading": "Decisão",
+"position": 2,
+"project": "atlas-payments-api",
+"topic": "arquitetura",
+"text": "Claims de conta/contrato no token; policy handler verifica o recurso em toda operação; teste automatizado de BOLA por rota crítica."
+},
+{
+"id": "413eead3c9758867",
+"path": "adr/ADR-007.md",
+"title": "ADR-007 — Autorização por recurso no serviço, não só no gateway",
+"heading": "Consequências",
+"position": 3,
+"project": "atlas-payments-api",
+"topic": "arquitetura",
+"text": "Código a mais em cada handler; depende de claims corretas no IdP."
+},
+{
+"id": "5461158d21be848b",
+"path": "adr/ADR-008.md",
+"title": "ADR-008 — Deploy somente por Kubernetes; VMs legadas congeladas",
+"heading": "ADR-008 — Deploy somente por Kubernetes; VMs legadas congeladas",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "arquitetura",
+"text": "**Status:** aceito · **Time:** platform · **Serviço:** `atlas-platform-infra`"
+},
+{
+"id": "43a47a260665df0a",
+"path": "adr/ADR-008.md",
+"title": "ADR-008 — Deploy somente por Kubernetes; VMs legadas congeladas",
+"heading": "Contexto",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "arquitetura",
+"text": "Duas release definitions para o mesmo serviço (VM e EKS) causaram deploy de código antigo."
+},
+{
+"id": "31e2c44d039ab961",
+"path": "adr/ADR-008.md",
+"title": "ADR-008 — Deploy somente por Kubernetes; VMs legadas congeladas",
+"heading": "Decisão",
+"position": 2,
+"project": "atlas-platform-infra",
+"topic": "arquitetura",
+"text": "Release legada desativada; toda nova entrega passa por manifesto versionado e imagem escaneada."
+},
+{
+"id": "e09af8a2d504fcb9",
+"path": "adr/ADR-008.md",
+"title": "ADR-008 — Deploy somente por Kubernetes; VMs legadas congeladas",
+"heading": "Consequências",
+"position": 3,
+"project": "atlas-platform-infra",
+"topic": "arquitetura",
+"text": "Serviços legados precisam ser migrados antes de qualquer mudança."
+},
+{
+"id": "132d06f3b0c62c67",
+"path": "geral/01.md",
+"title": "Glossário de entrega",
+"heading": "Lead time",
+"position": 0,
+"project": "atlas",
+"topic": "glossario",
+"text": "tempo do commit até estar em produção"
+},
+{
+"id": "320153097ebe4caf",
+"path": "geral/01.md",
+"title": "Glossário de entrega",
+"heading": "CFR",
+"position": 1,
+"project": "atlas",
+"topic": "glossario",
+"text": "fração de deploys que causam falha"
+},
+{
+"id": "857982a000c475ef",
+"path": "geral/01.md",
+"title": "Glossário de entrega",
+"heading": "MTTR",
+"position": 2,
+"project": "atlas",
+"topic": "glossario",
+"text": "tempo mediano para restaurar o serviço"
+},
+{
+"id": "7d32bbeeb2ba9dbe",
+"path": "geral/01.md",
+"title": "Glossário de entrega",
+"heading": "Overall DORA",
+"position": 3,
+"project": "atlas",
+"topic": "glossario",
+"text": "pior das quatro métricas — um time é tão rápido quanto sua capacidade mais lenta"
+},
+{
+"id": "fce7464e32006a84",
+"path": "geral/02.md",
+"title": "Como pedir revisão de código",
+"heading": "PR pequena",
+"position": 0,
+"project": "atlas",
+"topic": "processo",
+"text": "até 400 linhas; acima disso o agente devolve REVISAO_MANUAL"
+},
+{
+"id": "63745c6a341a850e",
+"path": "geral/02.md",
+"title": "Como pedir revisão de código",
+"heading": "Descrição",
+"position": 1,
+"project": "atlas",
+"topic": "processo",
+"text": "o quê, por quê, como testar"
+},
+{
+"id": "3bd4a3238562c7b2",
+"path": "geral/02.md",
+"title": "Como pedir revisão de código",
+"heading": "Checklist de segurança",
+"position": 2,
+"project": "atlas",
+"topic": "processo",
+"text": "segredo, SQL, entrada, autorização"
+},
+{
+"id": "a1663c91175fe60e",
+"path": "geral/03.md",
+"title": "Ambientes",
+"heading": "dev",
+"position": 0,
+"project": "atlas",
+"topic": "processo",
+"text": "dados sintéticos"
+},
+{
+"id": "afbb545191742830",
+"path": "geral/03.md",
+"title": "Ambientes",
+"heading": "hml",
+"position": 1,
+"project": "atlas",
+"topic": "processo",
+"text": "espelho de produção com dados mascarados"
+},
+{
+"id": "87dd59674d4721c5",
+"path": "geral/03.md",
+"title": "Ambientes",
+"heading": "prd",
+"position": 2,
+"project": "atlas",
+"topic": "processo",
+"text": "produção; acesso humano só com justificativa e trilha"
+},
+{
+"id": "854973f8d3a7bb15",
+"path": "geral/04.md",
+"title": "Donos por serviço",
+"heading": "atlas-payments-api",
+"position": 0,
+"project": "atlas",
+"topic": "equipe",
+"text": "time payments"
+},
+{
+"id": "77c424bae9cd84df",
+"path": "geral/04.md",
+"title": "Donos por serviço",
+"heading": "atlas-ledger-worker",
+"position": 1,
+"project": "atlas",
+"topic": "equipe",
+"text": "time payments"
+},
+{
+"id": "b71321536feeb2a4",
+"path": "geral/04.md",
+"title": "Donos por serviço",
+"heading": "atlas-onboarding-web",
+"position": 2,
+"project": "atlas",
+"topic": "equipe",
+"text": "time growth"
+},
+{
+"id": "d04b2f3696d3dca5",
+"path": "geral/04.md",
+"title": "Donos por serviço",
+"heading": "atlas-notifications-consumer",
+"position": 3,
+"project": "atlas",
+"topic": "equipe",
+"text": "time platform"
+},
+{
+"id": "db93a5261639cd2b",
+"path": "geral/04.md",
+"title": "Donos por serviço",
+"heading": "atlas-risk-engine",
+"position": 4,
+"project": "atlas",
+"topic": "equipe",
+"text": "time risk"
+},
+{
+"id": "6cbd99b2392a3d3d",
+"path": "geral/04.md",
+"title": "Donos por serviço",
+"heading": "atlas-platform-infra",
+"position": 5,
+"project": "atlas",
+"topic": "equipe",
+"text": "time platform"
+},
+{
+"id": "12470a8343781c2b",
+"path": "padrao/python-01.md",
+"title": "Padrão arquitetural Python — Camadas e dependências",
+"heading": "Padrão arquitetural Python — Camadas e dependências",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "Domínio não importa framework; aplicação orquestra por portas; infraestrutura implementa; apresentação só traduz. Contrato verificado por teste de arquitetura em CI."
+},
+{
+"id": "d8884c6f52ad1d05",
+"path": "padrao/python-01.md",
+"title": "Padrão arquitetural Python — Camadas e dependências",
+"heading": "Como o revisor verifica",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "O agente de revisão cita esta seção quando encontra desvio; desvio em item de segredo ou SQL é bloqueante."
+},
+{
+"id": "9eeaf003a22a4b6c",
+"path": "padrao/python-02.md",
+"title": "Padrão arquitetural Python — Configuração e segredos",
+"heading": "Padrão arquitetural Python — Configuração e segredos",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "Configuração tipada carregada de arquivo + ambiente. Nenhum segredo em código ou em variável não protegida de pipeline; segredo vem do cofre em tempo de execução."
+},
+{
+"id": "ed858be473972023",
+"path": "padrao/python-02.md",
+"title": "Padrão arquitetural Python — Configuração e segredos",
+"heading": "Como o revisor verifica",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "O agente de revisão cita esta seção quando encontra desvio; desvio em item de segredo ou SQL é bloqueante."
+},
+{
+"id": "d40678277ca2686e",
+"path": "padrao/python-03.md",
+"title": "Padrão arquitetural Python — Logs",
+"heading": "Padrão arquitetural Python — Logs",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "Log estruturado em JSON com `correlation_id`; nunca logar corpo de requisição, token, senha ou documento pessoal. Erro loga a classe e a mensagem, não o objeto de configuração."
+},
+{
+"id": "cc6311c22ed5d5d8",
+"path": "padrao/python-03.md",
+"title": "Padrão arquitetural Python — Logs",
+"heading": "Como o revisor verifica",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "O agente de revisão cita esta seção quando encontra desvio; desvio em item de segredo ou SQL é bloqueante."
+},
+{
+"id": "dada229d026418de",
+"path": "padrao/python-04.md",
+"title": "Padrão arquitetural Python — Tratamento de erro",
+"heading": "Padrão arquitetural Python — Tratamento de erro",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "Exceções de domínio explícitas; nunca `except: pass`; falha de integração externa com timeout, retry limitado e mensagem acionável."
+},
+{
+"id": "c8d743e580e595b8",
+"path": "padrao/python-04.md",
+"title": "Padrão arquitetural Python — Tratamento de erro",
+"heading": "Como o revisor verifica",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "O agente de revisão cita esta seção quando encontra desvio; desvio em item de segredo ou SQL é bloqueante."
+},
+{
+"id": "dee3352250aeb2b2",
+"path": "padrao/python-05.md",
+"title": "Padrão arquitetural Python — Banco de dados",
+"heading": "Padrão arquitetural Python — Banco de dados",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "Acesso por repositório; consultas parametrizadas — SQL por concatenação é bloqueante em revisão; migrations versionadas e idempotentes."
+},
+{
+"id": "d62465214d6f1031",
+"path": "padrao/python-05.md",
+"title": "Padrão arquitetural Python — Banco de dados",
+"heading": "Como o revisor verifica",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "O agente de revisão cita esta seção quando encontra desvio; desvio em item de segredo ou SQL é bloqueante."
+},
+{
+"id": "edcef660fce7233e",
+"path": "padrao/python-06.md",
+"title": "Padrão arquitetural Python — Testes",
+"heading": "Padrão arquitetural Python — Testes",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "Unitário para regra, propriedade para invariantes, contrato para integração, e2e mínimo pela interface pública; cobertura mínima de 85 % no CI."
+},
+{
+"id": "36964853796b764f",
+"path": "padrao/python-06.md",
+"title": "Padrão arquitetural Python — Testes",
+"heading": "Como o revisor verifica",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "padrao",
+"text": "O agente de revisão cita esta seção quando encontra desvio; desvio em item de segredo ou SQL é bloqueante."
+},
+{
+"id": "5056bc93ccb02ec9",
+"path": "post-mortems/PM-01.md",
+"title": "Post-mortem — Pagamentos duplicados em retry (SEV2)",
+"heading": "Post-mortem — Pagamentos duplicados em retry (SEV2)",
+"position": 0,
+"project": "atlas-payments-api",
+"topic": "incidente",
+"text": "**Data:** 2026-09-15 · **Duração:** 47 min · **Serviço:** `atlas-payments-api` · **Time:** payments"
+},
+{
+"id": "8c7fac57af721446",
+"path": "post-mortems/PM-01.md",
+"title": "Post-mortem — Pagamentos duplicados em retry (SEV2)",
+"heading": "Linha do tempo",
+"position": 1,
+"project": "atlas-payments-api",
+"topic": "incidente",
+"text": "Detecção por alerta/cliente; mitigação; correção definitiva."
+},
+{
+"id": "a064291387fc79f4",
+"path": "post-mortems/PM-01.md",
+"title": "Post-mortem — Pagamentos duplicados em retry (SEV2)",
+"heading": "Causa raiz",
+"position": 2,
+"project": "atlas-payments-api",
+"topic": "incidente",
+"text": "Cliente reenviou POST após timeout; não havia chave de idempotência."
+},
+{
+"id": "2d2d35a5ed27a42b",
+"path": "post-mortems/PM-01.md",
+"title": "Post-mortem — Pagamentos duplicados em retry (SEV2)",
+"heading": "Ações",
+"position": 3,
+"project": "atlas-payments-api",
+"topic": "incidente",
+"text": "ADR de idempotency key; teste de contrato de retry."
+},
+{
+"id": "46406fa8ebbee2d7",
+"path": "post-mortems/PM-01.md",
+"title": "Post-mortem — Pagamentos duplicados em retry (SEV2)",
+"heading": "Lições",
+"position": 4,
+"project": "atlas-payments-api",
+"topic": "incidente",
+"text": "- Sem culpa individual: o sistema permitiu o erro.\n- O que impede repetição é controle automatizado, não lembrete."
+},
+{
+"id": "837aa81b29f47d07",
+"path": "post-mortems/PM-02.md",
+"title": "Post-mortem — Fila bloqueada por mensagem malformada (SEV2)",
+"heading": "Post-mortem — Fila bloqueada por mensagem malformada (SEV2)",
+"position": 0,
+"project": "atlas-notifications-consumer",
+"topic": "incidente",
+"text": "**Data:** 2026-10-11 · **Duração:** 3 h 10 min · **Serviço:** `atlas-notifications-consumer` · **Time:** platform"
+},
+{
+"id": "869cc15821e44858",
+"path": "post-mortems/PM-02.md",
+"title": "Post-mortem — Fila bloqueada por mensagem malformada (SEV2)",
+"heading": "Linha do tempo",
+"position": 1,
+"project": "atlas-notifications-consumer",
+"topic": "incidente",
+"text": "Detecção por alerta/cliente; mitigação; correção definitiva."
+},
+{
+"id": "a682b0ed3de93364",
+"path": "post-mortems/PM-02.md",
+"title": "Post-mortem — Fila bloqueada por mensagem malformada (SEV2)",
+"heading": "Causa raiz",
+"position": 2,
+"project": "atlas-notifications-consumer",
+"topic": "incidente",
+"text": "Consumidor lançava exceção e re-enfileirava a mesma mensagem indefinidamente."
+},
+{
+"id": "6ecbe656484e7f60",
+"path": "post-mortems/PM-02.md",
+"title": "Post-mortem — Fila bloqueada por mensagem malformada (SEV2)",
+"heading": "Ações",
+"position": 3,
+"project": "atlas-notifications-consumer",
+"topic": "incidente",
+"text": "DLQ com limite de tentativas; alerta de idade da mensagem."
+},
+{
+"id": "80110774dc503846",
+"path": "post-mortems/PM-02.md",
+"title": "Post-mortem — Fila bloqueada por mensagem malformada (SEV2)",
+"heading": "Lições",
+"position": 4,
+"project": "atlas-notifications-consumer",
+"topic": "incidente",
+"text": "- Sem culpa individual: o sistema permitiu o erro.\n- O que impede repetição é controle automatizado, não lembrete."
+},
+{
+"id": "823ae0014a7d285b",
+"path": "post-mortems/PM-03.md",
+"title": "Post-mortem — Rotação de chave derrubou login por 2 dias (SEV1)",
+"heading": "Post-mortem — Rotação de chave derrubou login por 2 dias (SEV1)",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"text": "**Data:** 2026-02-24 · **Duração:** 41 h · **Serviço:** `atlas-platform-infra` · **Time:** platform"
+},
+{
+"id": "035e9eb23e039721",
+"path": "post-mortems/PM-03.md",
+"title": "Post-mortem — Rotação de chave derrubou login por 2 dias (SEV1)",
+"heading": "Linha do tempo",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"text": "Detecção por alerta/cliente; mitigação; correção definitiva."
+},
+{
+"id": "24f724a330a94c92",
+"path": "post-mortems/PM-03.md",
+"title": "Post-mortem — Rotação de chave derrubou login por 2 dias (SEV1)",
+"heading": "Causa raiz",
+"position": 2,
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"text": "A chave vivia em variável de pipeline, manifesto e arquivo de configuração; um projeto foi esquecido."
+},
+{
+"id": "2b2ca311475a26bb",
+"path": "post-mortems/PM-03.md",
+"title": "Post-mortem — Rotação de chave derrubou login por 2 dias (SEV1)",
+"heading": "Ações",
+"position": 3,
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"text": "Cofre como fonte única; inventário de consumidores; runbook de rotação."
+},
+{
+"id": "e88cded86269e87c",
+"path": "post-mortems/PM-03.md",
+"title": "Post-mortem — Rotação de chave derrubou login por 2 dias (SEV1)",
+"heading": "Lições",
+"position": 4,
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"text": "- Sem culpa individual: o sistema permitiu o erro.\n- O que impede repetição é controle automatizado, não lembrete."
+},
+{
+"id": "2f70a86f5e237777",
+"path": "post-mortems/PM-04.md",
+"title": "Post-mortem — Onboarding sem login após mudança no WAF (SEV2)",
+"heading": "Post-mortem — Onboarding sem login após mudança no WAF (SEV2)",
+"position": 0,
+"project": "atlas-onboarding-web",
+"topic": "incidente",
+"text": "**Data:** 2025-12-06 · **Duração:** 1 dia · **Serviço:** `atlas-onboarding-web` · **Time:** growth"
+},
+{
+"id": "f29ee9135aac3885",
+"path": "post-mortems/PM-04.md",
+"title": "Post-mortem — Onboarding sem login após mudança no WAF (SEV2)",
+"heading": "Linha do tempo",
+"position": 1,
+"project": "atlas-onboarding-web",
+"topic": "incidente",
+"text": "Detecção por alerta/cliente; mitigação; correção definitiva."
+},
+{
+"id": "de28086958ca6b8b",
+"path": "post-mortems/PM-04.md",
+"title": "Post-mortem — Onboarding sem login após mudança no WAF (SEV2)",
+"heading": "Causa raiz",
+"position": 2,
+"project": "atlas-onboarding-web",
+"topic": "incidente",
+"text": "Regra de CORS alterada no perímetro sem aviso ao time; HML não reproduz porque usa `*`."
+},
+{
+"id": "8a560912494410c6",
+"path": "post-mortems/PM-04.md",
+"title": "Post-mortem — Onboarding sem login após mudança no WAF (SEV2)",
+"heading": "Ações",
+"position": 3,
+"project": "atlas-onboarding-web",
+"topic": "incidente",
+"text": "Mudança de perímetro é GMUD com smoke de preflight dos fronts."
+},
+{
+"id": "6b9a2625b3383293",
+"path": "post-mortems/PM-04.md",
+"title": "Post-mortem — Onboarding sem login após mudança no WAF (SEV2)",
+"heading": "Lições",
+"position": 4,
+"project": "atlas-onboarding-web",
+"topic": "incidente",
+"text": "- Sem culpa individual: o sistema permitiu o erro.\n- O que impede repetição é controle automatizado, não lembrete."
+},
+{
+"id": "9007223b6db06ce2",
+"path": "post-mortems/PM-05.md",
+"title": "Post-mortem — Modelo novo aprovou 3x mais propostas (SEV1)",
+"heading": "Post-mortem — Modelo novo aprovou 3x mais propostas (SEV1)",
+"position": 0,
+"project": "atlas-risk-engine",
+"topic": "incidente",
+"text": "**Data:** 2026-01-06 · **Duração:** 6 h · **Serviço:** `atlas-risk-engine` · **Time:** risk"
+},
+{
+"id": "2b8494d20a487a0f",
+"path": "post-mortems/PM-05.md",
+"title": "Post-mortem — Modelo novo aprovou 3x mais propostas (SEV1)",
+"heading": "Linha do tempo",
+"position": 1,
+"project": "atlas-risk-engine",
+"topic": "incidente",
+"text": "Detecção por alerta/cliente; mitigação; correção definitiva."
+},
+{
+"id": "d1753991755dd57e",
+"path": "post-mortems/PM-05.md",
+"title": "Post-mortem — Modelo novo aprovou 3x mais propostas (SEV1)",
+"heading": "Causa raiz",
+"position": 2,
+"project": "atlas-risk-engine",
+"topic": "incidente",
+"text": "Promoção sem backtest; threshold calibrado em dataset antigo."
+},
+{
+"id": "c9cc4aa3b9bac4cb",
+"path": "post-mortems/PM-05.md",
+"title": "Post-mortem — Modelo novo aprovou 3x mais propostas (SEV1)",
+"heading": "Ações",
+"position": 3,
+"project": "atlas-risk-engine",
+"topic": "incidente",
+"text": "ADR de modelo versionado; canário obrigatório."
+},
+{
+"id": "d72503a9c8e43366",
+"path": "post-mortems/PM-05.md",
+"title": "Post-mortem — Modelo novo aprovou 3x mais propostas (SEV1)",
+"heading": "Lições",
+"position": 4,
+"project": "atlas-risk-engine",
+"topic": "incidente",
+"text": "- Sem culpa individual: o sistema permitiu o erro.\n- O que impede repetição é controle automatizado, não lembrete."
+},
+{
+"id": "0c6c657f1793a3a5",
+"path": "post-mortems/PM-06.md",
+"title": "Post-mortem — Eventos perdidos durante indisponibilidade do broker (SEV2)",
+"heading": "Post-mortem — Eventos perdidos durante indisponibilidade do broker (SEV2)",
+"position": 0,
+"project": "atlas-ledger-worker",
+"topic": "incidente",
+"text": "**Data:** 2026-11-05 · **Duração:** 2 h · **Serviço:** `atlas-ledger-worker` · **Time:** payments"
+},
+{
+"id": "f117bec61d62962b",
+"path": "post-mortems/PM-06.md",
+"title": "Post-mortem — Eventos perdidos durante indisponibilidade do broker (SEV2)",
+"heading": "Linha do tempo",
+"position": 1,
+"project": "atlas-ledger-worker",
+"topic": "incidente",
+"text": "Detecção por alerta/cliente; mitigação; correção definitiva."
+},
+{
+"id": "edf05f7446dd0e41",
+"path": "post-mortems/PM-06.md",
+"title": "Post-mortem — Eventos perdidos durante indisponibilidade do broker (SEV2)",
+"heading": "Causa raiz",
+"position": 2,
+"project": "atlas-ledger-worker",
+"topic": "incidente",
+"text": "Publicação após commit sem persistência local."
+},
+{
+"id": "0459141b3d22721a",
+"path": "post-mortems/PM-06.md",
+"title": "Post-mortem — Eventos perdidos durante indisponibilidade do broker (SEV2)",
+"heading": "Ações",
+"position": 3,
+"project": "atlas-ledger-worker",
+"topic": "incidente",
+"text": "Outbox transacional."
+},
+{
+"id": "04736ea760ec2304",
+"path": "post-mortems/PM-06.md",
+"title": "Post-mortem — Eventos perdidos durante indisponibilidade do broker (SEV2)",
+"heading": "Lições",
+"position": 4,
+"project": "atlas-ledger-worker",
+"topic": "incidente",
+"text": "- Sem culpa individual: o sistema permitiu o erro.\n- O que impede repetição é controle automatizado, não lembrete."
+},
+{
+"id": "11184ccb957b427d",
+"path": "post-mortems/PM-07.md",
+"title": "Post-mortem — Deploy de código de 2024 pela release legada (SEV2)",
+"heading": "Post-mortem — Deploy de código de 2024 pela release legada (SEV2)",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"text": "**Data:** 2026-01-26 · **Duração:** 5 h · **Serviço:** `atlas-platform-infra` · **Time:** platform"
+},
+{
+"id": "82c48247f6f8888e",
+"path": "post-mortems/PM-07.md",
+"title": "Post-mortem — Deploy de código de 2024 pela release legada (SEV2)",
+"heading": "Linha do tempo",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"text": "Detecção por alerta/cliente; mitigação; correção definitiva."
+},
+{
+"id": "e512134f68863266",
+"path": "post-mortems/PM-07.md",
+"title": "Post-mortem — Deploy de código de 2024 pela release legada (SEV2)",
+"heading": "Causa raiz",
+"position": 2,
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"text": "Duas release definitions para o mesmo serviço; operador usou a antiga sob pressão."
+},
+{
+"id": "6871bb20b39406b2",
+"path": "post-mortems/PM-07.md",
+"title": "Post-mortem — Deploy de código de 2024 pela release legada (SEV2)",
+"heading": "Ações",
+"position": 3,
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"text": "Release legada desativada; nome explícito `-legacy-DESATIVADA`."
+},
+{
+"id": "90054de2d7d2cd9c",
+"path": "post-mortems/PM-07.md",
+"title": "Post-mortem — Deploy de código de 2024 pela release legada (SEV2)",
+"heading": "Lições",
+"position": 4,
+"project": "atlas-platform-infra",
+"topic": "incidente",
+"text": "- Sem culpa individual: o sistema permitiu o erro.\n- O que impede repetição é controle automatizado, não lembrete."
+},
+{
+"id": "c182e87ad8b16a88",
+"path": "post-mortems/PM-08.md",
+"title": "Post-mortem — Login interno aceitando qualquer senha (SEV1)",
+"heading": "Post-mortem — Login interno aceitando qualquer senha (SEV1)",
+"position": 0,
+"project": "atlas-payments-api",
+"topic": "incidente",
+"text": "**Data:** 2026-05-08 · **Duração:** 112 dias até detecção · **Serviço:** `atlas-payments-api` · **Time:** payments"
+},
+{
+"id": "72adadc9c06fae9f",
+"path": "post-mortems/PM-08.md",
+"title": "Post-mortem — Login interno aceitando qualquer senha (SEV1)",
+"heading": "Linha do tempo",
+"position": 1,
+"project": "atlas-payments-api",
+"topic": "incidente",
+"text": "Detecção por alerta/cliente; mitigação; correção definitiva."
+},
+{
+"id": "9cd70788866ac32f",
+"path": "post-mortems/PM-08.md",
+"title": "Post-mortem — Login interno aceitando qualquer senha (SEV1)",
+"heading": "Causa raiz",
+"position": 2,
+"project": "atlas-payments-api",
+"topic": "incidente",
+"text": "Validação no diretório comentada em uma release e nunca reativada; sem teste que falhasse."
+},
+{
+"id": "2b30f5199bb5b7ae",
+"path": "post-mortems/PM-08.md",
+"title": "Post-mortem — Login interno aceitando qualquer senha (SEV1)",
+"heading": "Ações",
+"position": 3,
+"project": "atlas-payments-api",
+"topic": "incidente",
+"text": "Teste de autenticação negativa obrigatório; revisão de PR com checklist de segurança; alerta para login sem validação."
+},
+{
+"id": "85fc85c0a48a342f",
+"path": "post-mortems/PM-08.md",
+"title": "Post-mortem — Login interno aceitando qualquer senha (SEV1)",
+"heading": "Lições",
+"position": 4,
+"project": "atlas-payments-api",
+"topic": "incidente",
+"text": "- Sem culpa individual: o sistema permitiu o erro.\n- O que impede repetição é controle automatizado, não lembrete."
+},
+{
+"id": "86a09d565501f914",
+"path": "runbooks/RB-01.md",
+"title": "Runbook — Rotação de credencial do gateway de pagamentos",
+"heading": "Runbook — Rotação de credencial do gateway de pagamentos",
+"position": 0,
+"project": "atlas-payments-api",
+"topic": "operacao",
+"text": "**Serviço:** `atlas-payments-api` · **Time:** payments"
+},
+{
+"id": "e6feb4c39ec9e10a",
+"path": "runbooks/RB-01.md",
+"title": "Runbook — Rotação de credencial do gateway de pagamentos",
+"heading": "Quando usar",
+"position": 1,
+"project": "atlas-payments-api",
+"topic": "operacao",
+"text": "Sintoma observado em produção relacionado a: rotação de credencial do gateway de pagamentos."
+},
+{
+"id": "38c73cc00b668a67",
+"path": "runbooks/RB-01.md",
+"title": "Runbook — Rotação de credencial do gateway de pagamentos",
+"heading": "Passos",
+"position": 2,
+"project": "atlas-payments-api",
+"topic": "operacao",
+"text": "1. Listar consumidores da credencial (ver inventário de produção)\n2. Gerar nova credencial no cofre\n3. Atualizar referência e reimplantar serviços na ordem: api → worker → consumers\n4. Validar smoke de pagamento de R$ 1,00\n5. Revogar credencial antiga após 24 h"
+},
+{
+"id": "11b1e49bc17d386a",
+"path": "runbooks/RB-01.md",
+"title": "Runbook — Rotação de credencial do gateway de pagamentos",
+"heading": "Critério de saída",
+"position": 3,
+"project": "atlas-payments-api",
+"topic": "operacao",
+"text": "Fluxo crítico validado e incidente atualizado com o que foi feito."
+},
+{
+"id": "614ae0c66371386e",
+"path": "runbooks/RB-02.md",
+"title": "Runbook — Fila de outbox crescendo",
+"heading": "Runbook — Fila de outbox crescendo",
+"position": 0,
+"project": "atlas-ledger-worker",
+"topic": "operacao",
+"text": "**Serviço:** `atlas-ledger-worker` · **Time:** payments"
+},
+{
+"id": "9ec4df2613e2426c",
+"path": "runbooks/RB-02.md",
+"title": "Runbook — Fila de outbox crescendo",
+"heading": "Quando usar",
+"position": 1,
+"project": "atlas-ledger-worker",
+"topic": "operacao",
+"text": "Sintoma observado em produção relacionado a: fila de outbox crescendo."
+},
+{
+"id": "237c8625eddfed9f",
+"path": "runbooks/RB-02.md",
+"title": "Runbook — Fila de outbox crescendo",
+"heading": "Passos",
+"position": 2,
+"project": "atlas-ledger-worker",
+"topic": "operacao",
+"text": "1. Confirmar que o relay está vivo (`/healthz`)\n2. Checar broker e DLQ\n3. Se backlog > 10k, escalar relay para 3 réplicas\n4. Nunca apagar linhas da outbox; marcar como enviadas só após publicar"
+},
+{
+"id": "9cc39892bd2a5d6c",
+"path": "runbooks/RB-02.md",
+"title": "Runbook — Fila de outbox crescendo",
+"heading": "Critério de saída",
+"position": 3,
+"project": "atlas-ledger-worker",
+"topic": "operacao",
+"text": "Fluxo crítico validado e incidente atualizado com o que foi feito."
+},
+{
+"id": "7a74fd0b54b113d1",
+"path": "runbooks/RB-03.md",
+"title": "Runbook — Login do onboarding falhando por CORS",
+"heading": "Runbook — Login do onboarding falhando por CORS",
+"position": 0,
+"project": "atlas-onboarding-web",
+"topic": "operacao",
+"text": "**Serviço:** `atlas-onboarding-web` · **Time:** growth"
+},
+{
+"id": "22d73ea8e8314cf5",
+"path": "runbooks/RB-03.md",
+"title": "Runbook — Login do onboarding falhando por CORS",
+"heading": "Quando usar",
+"position": 1,
+"project": "atlas-onboarding-web",
+"topic": "operacao",
+"text": "Sintoma observado em produção relacionado a: login do onboarding falhando por cors."
+},
+{
+"id": "da27d9e97a34986d",
+"path": "runbooks/RB-03.md",
+"title": "Runbook — Login do onboarding falhando por CORS",
+"heading": "Passos",
+"position": 2,
+"project": "atlas-onboarding-web",
+"topic": "operacao",
+"text": "1. Abrir a aba Rede e olhar o `OPTIONS` (preflight)\n2. Front não mudou + preflight falha = perímetro/gateway\n3. Validar allowlist de origem no WAF\n4. Smoke de preflight de todos os fronts antes de fechar a janela"
+},
+{
+"id": "601496e6358d6e10",
+"path": "runbooks/RB-03.md",
+"title": "Runbook — Login do onboarding falhando por CORS",
+"heading": "Critério de saída",
+"position": 3,
+"project": "atlas-onboarding-web",
+"topic": "operacao",
+"text": "Fluxo crítico validado e incidente atualizado com o que foi feito."
+},
+{
+"id": "ffe6fe3bf2b170c0",
+"path": "runbooks/RB-04.md",
+"title": "Runbook — Reprocessar mensagens da DLQ",
+"heading": "Runbook — Reprocessar mensagens da DLQ",
+"position": 0,
+"project": "atlas-notifications-consumer",
+"topic": "operacao",
+"text": "**Serviço:** `atlas-notifications-consumer` · **Time:** platform"
+},
+{
+"id": "b3d40a1099d46f63",
+"path": "runbooks/RB-04.md",
+"title": "Runbook — Reprocessar mensagens da DLQ",
+"heading": "Quando usar",
+"position": 1,
+"project": "atlas-notifications-consumer",
+"topic": "operacao",
+"text": "Sintoma observado em produção relacionado a: reprocessar mensagens da dlq."
+},
+{
+"id": "1d0ec140781a28ee",
+"path": "runbooks/RB-04.md",
+"title": "Runbook — Reprocessar mensagens da DLQ",
+"heading": "Passos",
+"position": 2,
+"project": "atlas-notifications-consumer",
+"topic": "operacao",
+"text": "1. Exportar amostra da DLQ e classificar causa\n2. Corrigir produtor ou consumidor\n3. `notif reprocess --from dlq --confirm`\n4. Registrar quantidade reprocessada no incidente"
+},
+{
+"id": "645017364d5fba86",
+"path": "runbooks/RB-04.md",
+"title": "Runbook — Reprocessar mensagens da DLQ",
+"heading": "Critério de saída",
+"position": 3,
+"project": "atlas-notifications-consumer",
+"topic": "operacao",
+"text": "Fluxo crítico validado e incidente atualizado com o que foi feito."
+},
+{
+"id": "b03be4d755b2e0b7",
+"path": "runbooks/RB-05.md",
+"title": "Runbook — Promover nova versão do modelo",
+"heading": "Runbook — Promover nova versão do modelo",
+"position": 0,
+"project": "atlas-risk-engine",
+"topic": "operacao",
+"text": "**Serviço:** `atlas-risk-engine` · **Time:** risk"
+},
+{
+"id": "2caad1762b00887d",
+"path": "runbooks/RB-05.md",
+"title": "Runbook — Promover nova versão do modelo",
+"heading": "Quando usar",
+"position": 1,
+"project": "atlas-risk-engine",
+"topic": "operacao",
+"text": "Sintoma observado em produção relacionado a: promover nova versão do modelo."
+},
+{
+"id": "4b9adbd4d87f8232",
+"path": "runbooks/RB-05.md",
+"title": "Runbook — Promover nova versão do modelo",
+"heading": "Passos",
+"position": 2,
+"project": "atlas-risk-engine",
+"topic": "operacao",
+"text": "1. Backtest no dataset congelado\n2. Comparar AUC e taxa de falso positivo com a versão atual\n3. Aprovação de duas pessoas\n4. Canário 10 % por 48 h\n5. Rollback = alterar `MODEL_VERSION` e reimplantar"
+},
+{
+"id": "a9b29fc5e64ea3cb",
+"path": "runbooks/RB-05.md",
+"title": "Runbook — Promover nova versão do modelo",
+"heading": "Critério de saída",
+"position": 3,
+"project": "atlas-risk-engine",
+"topic": "operacao",
+"text": "Fluxo crítico validado e incidente atualizado com o que foi feito."
+},
+{
+"id": "becf243e8c8668f5",
+"path": "runbooks/RB-06.md",
+"title": "Runbook — Incidente de chave IAM revogada",
+"heading": "Runbook — Incidente de chave IAM revogada",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "operacao",
+"text": "**Serviço:** `atlas-platform-infra` · **Time:** platform"
+},
+{
+"id": "e4271d83fdd73125",
+"path": "runbooks/RB-06.md",
+"title": "Runbook — Incidente de chave IAM revogada",
+"heading": "Quando usar",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "operacao",
+"text": "Sintoma observado em produção relacionado a: incidente de chave iam revogada."
+},
+{
+"id": "0d5d16fedd6cc466",
+"path": "runbooks/RB-06.md",
+"title": "Runbook — Incidente de chave IAM revogada",
+"heading": "Passos",
+"position": 2,
+"project": "atlas-platform-infra",
+"topic": "operacao",
+"text": "1. Identificar serviços que usam a chave (inventário)\n2. Criar nova chave ou, melhor, migrar para identidade de workload\n3. Atualizar cofre, reimplantar todos os consumidores — inclusive os de outros projetos\n4. Confirmar login e fluxo crítico"
+},
+{
+"id": "d690e5d06d6a659e",
+"path": "runbooks/RB-06.md",
+"title": "Runbook — Incidente de chave IAM revogada",
+"heading": "Critério de saída",
+"position": 3,
+"project": "atlas-platform-infra",
+"topic": "operacao",
+"text": "Fluxo crítico validado e incidente atualizado com o que foi feito."
+},
+{
+"id": "691efee320bd5adf",
+"path": "runbooks/RB-07.md",
+"title": "Runbook — Checklist de GMUD para release com migration",
+"heading": "Runbook — Checklist de GMUD para release com migration",
+"position": 0,
+"project": "atlas-payments-api",
+"topic": "operacao",
+"text": "**Serviço:** `atlas-payments-api` · **Time:** payments"
+},
+{
+"id": "a7ca2db5c20910b4",
+"path": "runbooks/RB-07.md",
+"title": "Runbook — Checklist de GMUD para release com migration",
+"heading": "Quando usar",
+"position": 1,
+"project": "atlas-payments-api",
+"topic": "operacao",
+"text": "Sintoma observado em produção relacionado a: checklist de gmud para release com migration."
+},
+{
+"id": "3a83ebe9e155dc4b",
+"path": "runbooks/RB-07.md",
+"title": "Runbook — Checklist de GMUD para release com migration",
+"heading": "Passos",
+"position": 2,
+"project": "atlas-payments-api",
+"topic": "operacao",
+"text": "1. Listar migrations e seeders nominalmente\n2. Ordem, idempotência e rollback de cada um\n3. Executar e registrar rowCount\n4. Validação pós-GMUD exercita a funcionalidade, não só 'subiu'"
+},
+{
+"id": "851dc33b472cc89f",
+"path": "runbooks/RB-07.md",
+"title": "Runbook — Checklist de GMUD para release com migration",
+"heading": "Critério de saída",
+"position": 3,
+"project": "atlas-payments-api",
+"topic": "operacao",
+"text": "Fluxo crítico validado e incidente atualizado com o que foi feito."
+},
+{
+"id": "79d6f2e880188163",
+"path": "runbooks/RB-08.md",
+"title": "Runbook — Publicar nova versão do app",
+"heading": "Runbook — Publicar nova versão do app",
+"position": 0,
+"project": "atlas-onboarding-web",
+"topic": "operacao",
+"text": "**Serviço:** `atlas-onboarding-web` · **Time:** growth"
+},
+{
+"id": "280f22c87441fe54",
+"path": "runbooks/RB-08.md",
+"title": "Runbook — Publicar nova versão do app",
+"heading": "Quando usar",
+"position": 1,
+"project": "atlas-onboarding-web",
+"topic": "operacao",
+"text": "Sintoma observado em produção relacionado a: publicar nova versão do app."
+},
+{
+"id": "d4c5f88ff1887593",
+"path": "runbooks/RB-08.md",
+"title": "Runbook — Publicar nova versão do app",
+"heading": "Passos",
+"position": 2,
+"project": "atlas-onboarding-web",
+"topic": "operacao",
+"text": "1. Build assinado com chave do cofre (nunca no repositório)\n2. Atestação de dispositivo habilitada\n3. Rollout 20 % → 100 %\n4. Monitorar crash-free > 99,5 %"
+},
+{
+"id": "620317af1e1361b1",
+"path": "runbooks/RB-08.md",
+"title": "Runbook — Publicar nova versão do app",
+"heading": "Critério de saída",
+"position": 3,
+"project": "atlas-onboarding-web",
+"topic": "operacao",
+"text": "Fluxo crítico validado e incidente atualizado com o que foi feito."
+},
+{
+"id": "7950df663cce951e",
+"path": "seguranca/baseline-01.md",
+"title": "Baseline de segurança — Autenticação e autorização",
+"heading": "Baseline de segurança — Autenticação e autorização",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "Todo endpoint autenticado por padrão; anônimo só com justificativa no código. Autorização por recurso no serviço (quem pode operar o quê), não só no gateway."
+},
+{
+"id": "dddff607c9610945",
+"path": "seguranca/baseline-01.md",
+"title": "Baseline de segurança — Autenticação e autorização",
+"heading": "Severidade",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "Desvio aqui é **BLOCKER** em revisão de código, independentemente do porte da mudança."
+},
+{
+"id": "00c8b264d802907c",
+"path": "seguranca/baseline-02.md",
+"title": "Baseline de segurança — Segredos",
+"heading": "Baseline de segurança — Segredos",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "Proibido em repositório, imagem, log e variável não protegida. Scanner de segredos bloqueante no CI. Rotação com inventário de consumidores."
+},
+{
+"id": "e7301fc9830a41fe",
+"path": "seguranca/baseline-02.md",
+"title": "Baseline de segurança — Segredos",
+"heading": "Severidade",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "Desvio aqui é **BLOCKER** em revisão de código, independentemente do porte da mudança."
+},
+{
+"id": "f1ab3b8342e28727",
+"path": "seguranca/baseline-03.md",
+"title": "Baseline de segurança — Entrada de dados",
+"heading": "Baseline de segurança — Entrada de dados",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "Validar tamanho, tipo e formato na borda; rejeitar o que não é esperado; uploads com tipo e tamanho máximos."
+},
+{
+"id": "fe0b1f6f11aa8c3f",
+"path": "seguranca/baseline-03.md",
+"title": "Baseline de segurança — Entrada de dados",
+"heading": "Severidade",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "Desvio aqui é **BLOCKER** em revisão de código, independentemente do porte da mudança."
+},
+{
+"id": "dc6c5f7d21563c13",
+"path": "seguranca/baseline-04.md",
+"title": "Baseline de segurança — Dependências",
+"heading": "Baseline de segurança — Dependências",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "Auditoria de vulnerabilidades no CI; versão fixada; SBOM por build em serviços críticos."
+},
+{
+"id": "c046d4685e89e855",
+"path": "seguranca/baseline-04.md",
+"title": "Baseline de segurança — Dependências",
+"heading": "Severidade",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "Desvio aqui é **BLOCKER** em revisão de código, independentemente do porte da mudança."
+},
+{
+"id": "2d379e5b6560af45",
+"path": "seguranca/baseline-05.md",
+"title": "Baseline de segurança — Transporte e rede",
+"heading": "Baseline de segurança — Transporte e rede",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "TLS em toda chamada, inclusive interna; diretório corporativo só por LDAPS; serviços só alcançam o que declaram."
+},
+{
+"id": "b9590f4990e10f80",
+"path": "seguranca/baseline-05.md",
+"title": "Baseline de segurança — Transporte e rede",
+"heading": "Severidade",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "Desvio aqui é **BLOCKER** em revisão de código, independentemente do porte da mudança."
+},
+{
+"id": "9cc61f65f56307fc",
+"path": "seguranca/baseline-06.md",
+"title": "Baseline de segurança — Agentes de IA",
+"heading": "Baseline de segurança — Agentes de IA",
+"position": 0,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "Conteúdo de terceiro entra como dado delimitado, nunca no prompt de sistema; saída validada por schema; ação de escrita exige confirmação humana; auditoria append-only sem PII."
+},
+{
+"id": "5d9e016d04160ca6",
+"path": "seguranca/baseline-06.md",
+"title": "Baseline de segurança — Agentes de IA",
+"heading": "Severidade",
+"position": 1,
+"project": "atlas-platform-infra",
+"topic": "seguranca",
+"text": "Desvio aqui é **BLOCKER** em revisão de código, independentemente do porte da mudança."
+}
+]
+}

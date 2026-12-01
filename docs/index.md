@@ -14,6 +14,7 @@ hide:
 
 <div class="mx-actions">
 <a class="mx-btn mx-btn--primary" href="observatorio/">Ver o observatório ao vivo</a>
+<a class="mx-btn" href="conhecimento/">Perguntar à base de conhecimento</a>
 <a class="mx-btn" href="https://github.com/bife29/maestro">Código no GitHub</a>
 <a class="mx-btn" href="https://github.com/bife29/maestro/releases/latest">Release v0.1.0</a>
 </div>
@@ -60,6 +61,12 @@ DORA de FastAPI, Pydantic, Ruff, mkdocs-material, httpx e do próprio Maestro �
 </div>
 
 <div class="mx-card" markdown>
+### 📚 Base de conhecimento (RAG)
+40 documentos sintéticos — ADRs, runbooks, post-mortems, padrão e baseline — indexados por seção em SQLite FTS5 e pesquisáveis **aqui no navegador**, com citação de fonte. Sem LLM: recuperação auditável primeiro.
+[Perguntar →](conhecimento/)
+</div>
+
+<div class="mx-card" markdown>
 ### 📜 Governança como código
 Constitution com 12 princípios, baseline de requisitos não-funcionais para plataformas com IA e trilha de decisões (SPEC/PLAN/TASKS) pública.
 [Governança →](governanca/)
@@ -73,11 +80,11 @@ Constitution com 12 princípios, baseline de requisitos não-funcionais para pla
 git clone https://github.com/bife29/maestro && cd maestro
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-maestro demo        # seed → métricas DORA → fluxo de PR → 4 gráficos
+maestro demo        # seed → métricas DORA → fluxo de PR → 4 gráficos → kb index → kb ask
 ```
 
 Dados sintéticos (`atlas-*`), determinísticos, sem credencial. Para medir repositórios públicos reais:
-`MAESTRO_DEVOPS__PROVIDER=github_public maestro observe`.
+`MAESTRO_DEVOPS__PROVIDER=github_public maestro observe`. Para perguntar à base: `maestro kb ask "rotação de chave derrubou o login"`.
 
 ## Competências demonstradas
 
@@ -89,7 +96,7 @@ Dados sintéticos (`atlas-*`), determinísticos, sem credencial. Para medir repo
 | Clean Architecture verificada por teste | `import-linter` · mypy strict no domínio | ✅ |
 | DevSecOps (gitleaks, pip-audit, cobertura, branch protection) | `.github/workflows/ci.yml` | ✅ |
 | Spec-Driven Development para agentes | `specs/` · `AGENTS.md` | ✅ |
-| RAG / base de conhecimento (SQLite FTS5) | fase 2 | ⏳ |
+| RAG / base de conhecimento (SQLite FTS5, chunking por heading, citações) | `domain/knowledge.py` · `infrastructure/kb/` · [busca ao vivo](conhecimento/) | ✅ |
 | MCP server com allow-list e auditoria | fase 3 | ⏳ |
 | Agente de code review governado | fase 4 | ⏳ |
 
