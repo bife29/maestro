@@ -4,6 +4,13 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versiona
 
 ## [Unreleased]
 
+### Adicionado — Fase 2, base de conhecimento (RAG)
+- `domain/knowledge.py`: `Document`, `Chunk`, `SearchHit` e `chunk_document` (por heading, trilha `H1 > H2`, teto por parágrafo).
+- `infrastructure/kb/sqlite_fts5.py`: `KnowledgeStore` em SQLite FTS5 (BM25, sem embeddings), indexação idempotente por hash, melhor trecho por documento, filtros por projeto/tema.
+- `infrastructure/kb/markdown_source.py`: carga de Markdown com front-matter (`project`, `topic`, `updated`, `tags`) sem dependência de YAML.
+- `application/seed_docs.py`: 40 documentos sintéticos determinísticos (ADRs, runbooks, post-mortems, padrão Python, baseline de segurança, glossário); `maestro seed` passa a escrevê-los.
+- CLI `maestro kb index | ask | status | note`; `demo` encadeia a KB; `doctor` mostra a KB.
+
 ### Alterado — slice 5c, redesign da wiki
 - Design system dark-first (`docs/stylesheets/extra.css`): hero com gradient mesh animado, glass cards, KPIs,
   badges de nível, skeleton/reveal, respeito a `prefers-reduced-motion`; fontes Inter / JetBrains Mono.

@@ -73,6 +73,7 @@ ignore = ["PLR0913", "PLR2004", "S101"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S", "PLR"]
+"src/maestro/application/seed_docs.py" = ["E501"]  # synthetic corpus: prose lines kept readable
 
 [tool.mypy]
 python_version = "3.12"

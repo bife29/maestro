@@ -18,7 +18,8 @@ kb_top_k = 6
 
 [kb]
 path = "data/local/kb.sqlite"
-sources = ["data/sample/docs"]
+sources = ["data/sample/docs"]   # gerado por `maestro seed`; notas entram em notes_dir
+notes_dir = "data/sample/docs/notas"
 
 [audit]
 dir = "audit"

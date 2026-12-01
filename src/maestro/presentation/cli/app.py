@@ -16,15 +16,19 @@ from rich.table import Table
 
 from maestro import __version__
 from maestro.application.charts import RenderCharts
+from maestro.application.kb import AddNote, AskKnowledgeBase, IndexKnowledgeBase, KnowledgeBaseStatus
 from maestro.application.metrics import ComputeDora, ComputePrFlow
 from maestro.application.observatory import WriteObservatory
 from maestro.application.seed import GenerateSeed
+from maestro.application.seed_docs import write_docs
 from maestro.domain.metrics import DoraLevel
 from maestro.domain.ports import DevOpsProvider
 from maestro.infrastructure.charts.matplotlib_png import MatplotlibChartRenderer
 from maestro.infrastructure.config import Settings, load_settings
 from maestro.infrastructure.devops.github_public import GitHubPublicOptions, GitHubPublicProvider
 from maestro.infrastructure.devops.local_json import LocalJsonDatasetWriter, LocalJsonProvider
+from maestro.infrastructure.kb.markdown_source import MarkdownFolderSource
+from maestro.infrastructure.kb.sqlite_fts5 import SqliteFts5Store
 
 ConfigOption = Annotated[Path, typer.Option("--config", "-c", help="Config file (TOML).")]
 MonthsOption = Annotated[
@@ -50,7 +54,15 @@ app = typer.Typer(
 )
 metrics_app = typer.Typer(help="DORA and pull-request flow metrics.", no_args_is_help=True)
 app.add_typer(metrics_app, name="metrics")
+kb_app = typer.Typer(
+    help="Knowledge base (RAG): index Markdown, ask with citations, add notes.", no_args_is_help=True
+)
+app.add_typer(kb_app, name="kb")
 console = Console()
+
+
+def _kb(settings: Settings) -> tuple[MarkdownFolderSource, SqliteFts5Store]:
+    return MarkdownFolderSource(list(settings.kb.sources)), SqliteFts5Store(settings.kb.path)
 
 
 def _provider(settings: Settings) -> DevOpsProvider:
@@ -105,6 +117,16 @@ def seed(
         f"{len(dataset.pull_requests)} PRs · {len(dataset.commits)} commits · "
         f"{len(dataset.deployments)} deployments · {len(dataset.incidents)} incidents"
     )
+    if settings.kb.sources:
+        n = write_docs(
+            settings.kb.sources[0],
+            seed=seed_value if seed_value is not None else settings.seed.default,
+            end=DATASET_END,
+        )
+        console.print(
+            f"[green]✓[/] {n} synthetic documents written to [bold]{settings.kb.sources[0]}[/] "
+            "(run `maestro kb index`)"
+        )
 
 
 @metrics_app.command("dora")
@@ -211,11 +233,109 @@ def charts(
 
 @app.command()
 def demo(config: ConfigOption = Path("maestro.toml")) -> None:
-    """Run the whole phase-1 flow: seed → DORA → PR flow → charts."""
+    """Run the whole flow: seed → DORA → PR flow → charts → kb index → kb ask."""
     seed(config)
     metrics_dora(config)
     metrics_pr_flow(config)
     charts(config)
+    kb_index(config)
+    kb_ask("como rotacionar credencial sem derrubar o login", config=config, k=3)
+
+
+@kb_app.command("index")
+def kb_index(config: ConfigOption = Path("maestro.toml")) -> None:
+    """Index every Markdown document (with front-matter) from the configured sources. Idempotent."""
+    settings = load_settings(config)
+    source, store = _kb(settings)
+    r = IndexKnowledgeBase(source, store).execute()
+    console.print(
+        f"[green]✓[/] kb [bold]{settings.kb.path}[/]: {r.documents_seen} documents seen · "
+        f"{r.documents_indexed} indexed · {r.documents_unchanged} unchanged · "
+        f"{r.chunks_written} chunks written"
+    )
+
+
+@kb_app.command("ask")
+def kb_ask(
+    query: Annotated[str, typer.Argument(help="Question or keywords.")],
+    *,
+    config: ConfigOption = Path("maestro.toml"),
+    k: Annotated[int, typer.Option("--top", "-k", min=1, max=20)] = 5,
+    project: Annotated[str | None, typer.Option("--project", "-p")] = None,
+    topic: Annotated[str | None, typer.Option("--topic", "-t")] = None,
+    as_json: JsonFlag = False,
+) -> None:
+    """Lexical search (BM25) with citations — deterministic, no LLM. Synthesis arrives in phase 4."""
+    _, store = _kb(load_settings(config))
+    answer = AskKnowledgeBase(store).execute(query, k=k, project=project, topic=topic)
+    if as_json:
+        console.print_json(
+            json.dumps(
+                [
+                    {
+                        "score": h.score,
+                        "title": h.document_title,
+                        "path": h.chunk.document_path,
+                        "heading": h.chunk.heading,
+                        "project": h.chunk.project,
+                        "topic": h.chunk.topic,
+                        "text": h.chunk.text,
+                    }
+                    for h in answer.hits
+                ],
+                ensure_ascii=False,
+            )
+        )
+        return
+    if not answer.hits:
+        console.print("[yellow]no results[/] — run `maestro kb index` or broaden the query")
+        return
+    for i, h in enumerate(answer.hits, 1):
+        console.print(
+            f"[bold]{i}. {h.document_title}[/] · [dim]{h.chunk.heading}[/]  "
+            f"[cyan]{h.chunk.project}[/]/[cyan]{h.chunk.topic}[/]  score {h.score}"
+        )
+        excerpt = h.chunk.text.strip().replace("\n", " ")
+        console.print(f"   {excerpt[:280]}{'…' if len(excerpt) > 280 else ''}")
+    console.print("[dim]sources:[/] " + " · ".join(answer.sources))
+
+
+@kb_app.command("status")
+def kb_status(config: ConfigOption = Path("maestro.toml")) -> None:
+    """Documents and chunks indexed, by project and topic."""
+    _, store = _kb(load_settings(config))
+    s = KnowledgeBaseStatus(store).execute()
+    table = Table(
+        title=f"kb status — {s.documents} documents · {s.chunks} chunks · "
+        f"last index {s.last_indexed_at or '—'}"
+    )
+    table.add_column("project")
+    table.add_column("docs", justify="right")
+    table.add_column("topic")
+    table.add_column("docs ", justify="right")
+    projects, topics = list(s.by_project.items()), list(s.by_topic.items())
+    for i in range(max(len(projects), len(topics))):
+        p = projects[i] if i < len(projects) else ("", "")
+        t = topics[i] if i < len(topics) else ("", "")
+        table.add_row(p[0], str(p[1]) if p[0] else "", t[0], str(t[1]) if t[0] else "")
+    console.print(table)
+
+
+@kb_app.command("note")
+def kb_note(
+    text: Annotated[str, typer.Argument(help="Note body (Markdown allowed).")],
+    title: Annotated[str, typer.Option("--title")],
+    project: Annotated[str, typer.Option("--project", "-p")],
+    topic: Annotated[str, typer.Option("--topic", "-t")],
+    config: ConfigOption = Path("maestro.toml"),
+) -> None:
+    """Add a dated note (decision, incident, rule) with front-matter and re-index."""
+    settings = load_settings(config)
+    source, store = _kb(settings)
+    path, r = AddNote(settings.kb.notes_dir, source, store).execute(title, project, topic, text)
+    console.print(
+        f"[green]✓[/] note written to [bold]{path}[/] · {r.documents_indexed} document(s) re-indexed"
+    )
 
 
 @app.command()
@@ -276,6 +396,11 @@ def doctor(config: ConfigOption = Path("maestro.toml")) -> None:
         "observatory",
         f"{len(settings.observatory.repos)} repos → {settings.observatory.data_file}",
         "✅" if settings.observatory.data_file.exists() else "— run `maestro observe`",
+    )
+    table.add_row(
+        "kb",
+        f"{settings.kb.path} ← {', '.join(str(s) for s in settings.kb.sources)}",
+        "✅" if settings.kb.path.exists() else "— run `maestro kb index`",
     )
     console.print(table)
 
