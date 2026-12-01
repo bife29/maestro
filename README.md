@@ -11,7 +11,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Clean Architecture](https://img.shields.io/badge/architecture-clean%20%7C%20import--linter-6f42c1)](specs/PLAN.md)
 
-> 🚧 **Em construção — Fases 0 e 1 de 6 concluídas; slice 5b (observatório público) em andamento.** Acompanhe o progresso em [`specs/TASKS.md`](specs/TASKS.md).
+> 🚧 **Em construção — Fases 0, 1, 2 e o observatório (5b/5c) concluídos; próxima: MCP (fase 3).** Acompanhe o progresso em [`specs/TASKS.md`](specs/TASKS.md).
 
 </div>
 
@@ -43,6 +43,9 @@ maestro seed                      # 6 repositórios sintéticos, 12 meses, deter
 maestro metrics dora [--json]     # deploys/semana · lead time p50 · CFR · MTTR + nível Elite/High/Medium/Low
 maestro metrics pr-flow           # 1ª revisão p50 · ciclo · tamanho · retrabalho · % revisadas por IA
 maestro charts                    # PNGs: tendência DORA, distribuição de PR, heatmap de deploys, funil
+maestro kb index                  # indexa os 40 docs sintéticos (ADRs, runbooks, post-mortems, padrão, baseline)
+maestro kb ask "rotação de chave derrubou o login" -k 3   # BM25 + citações, sem LLM
+maestro kb note "texto" --title T -p projeto -t tema         # grava nota com front-matter e reindexa
 maestro observe [--end ISO]       # mede os repos de [observatory] e anexa a rodada a docs/data/observatory.json
 maestro doctor                    # checa Python, config e providers
 ```
@@ -57,7 +60,7 @@ maestro doctor                    # checa Python, config e providers
 | Competência | Onde está | Fase |
 |---|---|---|
 | **Métricas DORA & fluxo de PR** | `application/dora.py`, `application/pr_flow.py`, gráficos em `docs/assets/charts/` | 1 |
-| **RAG / base de conhecimento** | `infrastructure/kb/sqlite_fts5` (BM25, chunking por heading, filtros) | 2 |
+| **RAG / base de conhecimento** | `domain/knowledge.py` (chunking por heading) · `infrastructure/kb/sqlite_fts5.py` (BM25, melhor trecho por documento, filtros) · `kb index/ask/status/note` | 2 |
 | **MCP (Model Context Protocol)** | `presentation/mcp/server.py` + `tools.yaml` (allow-list, read-only, audit) | 3 |
 | **Orquestração de agentes com governança** | `application/review_pipeline.py` (state machine, gate de porte, schema, dry-run, aviso de IA) | 4 |
 | **Segurança de agentes** | prompt-injection suite, auditoria append-only, limites de custo/chamadas | 4 |
@@ -88,7 +91,7 @@ Especificação: [`specs/SPEC-002-observatorio-publico.md`](specs/SPEC-002-obser
 | 0 | Fundação: esqueleto Clean Arch, CI, qualidade, specs | ✅ 24/11 |
 | 1 | `seed` · `metrics dora` · `metrics pr-flow` · `charts` · `demo` — cobertura 95% | ✅ 25/11 |
 | 5b | **Observatório público**: provider `github_public` · `observe` · página Vega-Lite · cron semanal (custo zero) | 🚧 30/11 |
-| 2 | `kb index/ask/status/note` | ⏳ |
+| 2 | `kb index/ask/status/note` — SQLite FTS5, 40 docs sintéticos, citações, sem LLM | ✅ 01/12 |
 | 3 | `mcp serve` (6 tools, allow-list, audit) | ⏳ |
 | 4 | `review` — agente de code review governado | ⏳ |
 | 5 | Wiki (MkDocs Material + Pages), README final | ⏳ |

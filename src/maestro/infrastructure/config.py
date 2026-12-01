@@ -40,6 +40,7 @@ class ReviewSettings(BaseModel):
 class KBSettings(BaseModel):
     path: Path = Path("data/local/kb.sqlite")
     sources: list[Path] = Field(default_factory=lambda: [Path("data/sample/docs")])
+    notes_dir: Path = Path("data/sample/docs/notas")
 
 
 class AuditSettings(BaseModel):

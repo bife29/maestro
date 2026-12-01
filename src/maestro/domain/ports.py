@@ -7,6 +7,25 @@ from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 from maestro.domain.entities import Commit, Dataset, Deployment, Incident, Period, PullRequest, Repository
+from maestro.domain.knowledge import Document, IndexReport, KnowledgeStatus, SearchHit
+
+
+class KnowledgeStore(Protocol):
+    """Indexes documents by chunk and answers lexical searches with citations. No LLM involved (P2)."""
+
+    def index(self, documents: list[Document]) -> IndexReport: ...
+
+    def search(
+        self, query: str, k: int = 5, project: str | None = None, topic: str | None = None
+    ) -> list[SearchHit]: ...
+
+    def status(self) -> KnowledgeStatus: ...
+
+
+class DocumentSource(Protocol):
+    """Loads Markdown documents (with front-matter) from somewhere — a folder, later maybe a wiki."""
+
+    def load(self) -> list[Document]: ...
 
 
 @runtime_checkable
