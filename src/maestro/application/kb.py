@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from maestro.domain.knowledge import Document, IndexReport, KnowledgeStatus, SearchHit
+from maestro.domain.knowledge import Document, IndexReport, KnowledgeStatus, SearchHit, chunk_document
 from maestro.domain.ports import DocumentSource, KnowledgeStore
 
 
@@ -18,6 +19,50 @@ class IndexKnowledgeBase:
 
     def execute(self) -> IndexReport:
         return self.store.index(self.source.load())
+
+
+class ExportKnowledgeBase:
+    """Static JSON of documents + chunks so the wiki can search the same corpus in the browser."""
+
+    def __init__(self, source: DocumentSource) -> None:
+        self.source = source
+
+    def execute(self, out: Path, now: datetime | None = None) -> dict[str, int]:
+        docs = self.source.load()
+        documents = [
+            {
+                "path": d.path,
+                "title": d.title,
+                "project": d.project,
+                "topic": d.topic,
+                "updated": d.updated,
+                "tags": list(d.tags),
+            }
+            for d in docs
+        ]
+        chunks = [
+            {
+                "id": c.id,
+                "path": c.document_path,
+                "title": d.title,
+                "heading": c.heading,
+                "position": c.position,
+                "project": c.project,
+                "topic": c.topic,
+                "text": c.text,
+            }
+            for d in docs
+            for c in chunk_document(d)
+        ]
+        payload = {
+            "schema_version": 1,
+            "generated_at": (now or datetime.now(UTC)).isoformat(),
+            "documents": documents,
+            "chunks": chunks,
+        }
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(payload, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+        return {"documents": len(documents), "chunks": len(chunks)}
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,4 +129,11 @@ class AddNote:
         return path, self.store.index(self.source.load())
 
 
-__all__ = ["AddNote", "Answer", "AskKnowledgeBase", "IndexKnowledgeBase", "KnowledgeBaseStatus"]
+__all__ = [
+    "AddNote",
+    "Answer",
+    "AskKnowledgeBase",
+    "ExportKnowledgeBase",
+    "IndexKnowledgeBase",
+    "KnowledgeBaseStatus",
+]

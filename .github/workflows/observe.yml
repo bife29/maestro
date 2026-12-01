@@ -86,6 +86,11 @@ jobs:
             git push --quiet origin "HEAD:$HISTORY_BRANCH"
           fi
 
+      - name: Export knowledge base for the wiki
+        run: |
+          maestro seed
+          maestro kb export --out docs/data/kb.json
+
       - name: Build site
         run: mkdocs build --strict
 
