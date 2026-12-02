@@ -26,10 +26,32 @@ hide:
 <select id="kb-topic" class="mx-select" aria-label="Tema"><option value="">todos os temas</option></select>
 </div>
 <div class="mx-pills" id="kb-examples"></div>
+<div class="mx-split">
 <div id="kb-results" class="mx-results" aria-live="polite"></div>
+<aside class="mx-side">
+<div class="mx-panel-title"><h3>Por que este resultado?</h3><span class="mx-panel-sub">score BM25 por documento</span></div>
+<div class="mx-chart" id="kb-scores"></div>
+</aside>
+</div>
 </div>
 
 <div class="mx-grid mx-grid--kpi" id="kb-kpis"></div>
+
+<div class="mx-panel">
+<div class="mx-panel-title"><h2>Grafo de conhecimento</h2><span class="mx-panel-sub">nó = documento · cor = tema · aresta = vocabulário em comum · clique para pesquisar</span></div>
+<div class="mx-chart" id="kb-graph"></div>
+</div>
+
+<div class="mx-grid mx-grid--two">
+<div class="mx-panel">
+<div class="mx-panel-title"><h2>Mapa do corpus</h2><span class="mx-panel-sub">documentos por projeto × tema · clique filtra a busca</span></div>
+<div class="mx-chart" id="kb-map"></div>
+</div>
+<div class="mx-panel">
+<div class="mx-panel-title"><h2>Linha do tempo</h2><span class="mx-panel-sub">quando cada documento foi atualizado</span></div>
+<div class="mx-chart" id="kb-timeline"></div>
+</div>
+</div>
 
 ## Como funciona
 
