@@ -51,7 +51,8 @@ class SqliteFts5Store:
     def __init__(self, path: Path) -> None:
         self.path = path
         path.parent.mkdir(parents=True, exist_ok=True)
-        self._conn = sqlite3.connect(path)
+        # MCP tools run in worker threads; CPython's sqlite3 is built serialized (threadsafety=3).
+        self._conn = sqlite3.connect(path, check_same_thread=False)
         self._conn.execute("PRAGMA foreign_keys = ON")
         self._conn.executescript(SCHEMA)
 

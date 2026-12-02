@@ -6,7 +6,7 @@
 # Dados gerados / auditoria (regeneráveis)
 data/local/
 data/sample/docs/
-audit/
+/audit/
 out/
 
 # Python

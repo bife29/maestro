@@ -4,6 +4,25 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versiona
 
 ## [Unreleased]
 
+### Adicionado — Fase 3, servidor MCP e auditoria
+- `domain/audit.py`: `AuditEvent` (identificadores, hashes e números — nunca payload, RN-06), `new_correlation_id`,
+  `input_hash`; porta `AuditSink`.
+- `infrastructure/audit/jsonl_append_only.py`: trilha em `audit/AAAA-MM.jsonl`, só modo append; teste inspeciona o
+  fonte do módulo e falha se surgir qualquer caminho de reescrita/remoção (P7).
+- `application/audit.py`: `Audited.run` (uma linha por chamada, sucesso ou erro, com duração) e `AuditTail`.
+- `presentation/mcp/server.py` + `tools.yaml`: servidor MCP stdio (`mcp` 2.x, `MCPServer`) que registra **apenas**
+  as tools do manifesto (P5): `list_repositories`, `get_pull_request`, `dora_metrics`, `kb_search`, `kb_status`,
+  `audit_tail`; todas `read_only` com `ToolAnnotations`; manifesto não-read-only ou tool sem implementação derruba
+  a inicialização; cada chamada auditada com ator `mcp`.
+- CLI: `maestro mcp serve`, `maestro audit tail [-n] [--json]`; `infrastructure/factories.py` compartilha a
+  construção de provider/KB/audit entre CLI e MCP.
+- Wiki: página **Servidor MCP** com tools, configuração para VS Code e Claude Desktop e o que o teste CA-03 prova.
+- Testes: `tests/unit/test_audit.py`, `tests/e2e/test_mcp_server.py` (cliente MCP em processo: lista exata, tool
+  fora da lista recusada, uma linha de audit por chamada, query ausente da trilha).
+
+### Alterado
+- `SqliteFts5Store` abre a conexão com `check_same_thread=False` (tools MCP rodam em worker threads).
+
 ### Adicionado — Fase 2, base de conhecimento (RAG)
 - `domain/knowledge.py`: `Document`, `Chunk`, `SearchHit` e `chunk_document` (por heading, trilha `H1 > H2`, teto por parágrafo).
 - `infrastructure/kb/sqlite_fts5.py`: `KnowledgeStore` em SQLite FTS5 (BM25, sem embeddings), indexação idempotente por hash, melhor trecho por documento, filtros por projeto/tema.

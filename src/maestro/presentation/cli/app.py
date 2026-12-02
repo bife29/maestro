@@ -15,6 +15,7 @@ from rich.console import Console
 from rich.table import Table
 
 from maestro import __version__
+from maestro.application.audit import AuditTail
 from maestro.application.charts import RenderCharts
 from maestro.application.kb import (
     AddNote,
@@ -31,10 +32,11 @@ from maestro.domain.metrics import DoraLevel
 from maestro.domain.ports import DevOpsProvider
 from maestro.infrastructure.charts.matplotlib_png import MatplotlibChartRenderer
 from maestro.infrastructure.config import Settings, load_settings
-from maestro.infrastructure.devops.github_public import GitHubPublicOptions, GitHubPublicProvider
-from maestro.infrastructure.devops.local_json import LocalJsonDatasetWriter, LocalJsonProvider
+from maestro.infrastructure.devops.local_json import LocalJsonDatasetWriter
+from maestro.infrastructure.factories import build_audit, build_kb, build_provider
 from maestro.infrastructure.kb.markdown_source import MarkdownFolderSource
 from maestro.infrastructure.kb.sqlite_fts5 import SqliteFts5Store
+from maestro.presentation.mcp.server import build_server
 
 ConfigOption = Annotated[Path, typer.Option("--config", "-c", help="Config file (TOML).")]
 MonthsOption = Annotated[
@@ -64,32 +66,24 @@ kb_app = typer.Typer(
     help="Knowledge base (RAG): index Markdown, ask with citations, add notes.", no_args_is_help=True
 )
 app.add_typer(kb_app, name="kb")
+audit_app = typer.Typer(help="Append-only audit trail (JSON Lines).", no_args_is_help=True)
+app.add_typer(audit_app, name="audit")
+mcp_app = typer.Typer(
+    help="Model Context Protocol server (read-only tools, allow-listed).", no_args_is_help=True
+)
+app.add_typer(mcp_app, name="mcp")
 console = Console()
 
 
 def _kb(settings: Settings) -> tuple[MarkdownFolderSource, SqliteFts5Store]:
-    return MarkdownFolderSource(list(settings.kb.sources)), SqliteFts5Store(settings.kb.path)
+    return build_kb(settings)
 
 
 def _provider(settings: Settings) -> DevOpsProvider:
-    if settings.devops.provider == "github_public":
-        o = settings.observatory
-        return GitHubPublicProvider(
-            GitHubPublicOptions(
-                repos=tuple(o.repos),
-                max_prs=o.max_prs,
-                incident_labels=tuple(o.incident_labels),
-                cfr_attribution_days=o.cfr_attribution_days,
-                cache_dir=o.cache_dir,
-                cache_ttl_hours=o.cache_ttl_hours,
-                timeout_s=o.timeout_s,
-                max_retries=o.max_retries,
-            )
-        )
-    if settings.devops.provider == "local":
-        return LocalJsonProvider(settings.devops.data_dir)
-    msg = f"Unknown devops.provider {settings.devops.provider!r} (expected 'local' or 'github_public')."
-    raise typer.BadParameter(msg)
+    try:
+        return build_provider(settings)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
 
 
 def _fmt(value: float | None, suffix: str = "", digits: int = 1) -> str:
@@ -380,6 +374,43 @@ def observe(
     console.print(f"   repositories={len(run.repositories)} runs={len(history.runs)}")
     for snap in run.repositories:
         console.print(f"   {snap.repository:40s} overall {_level(DoraLevel(snap.dora.overall_level))}")
+
+
+@audit_app.command("tail")
+def audit_tail(
+    config: ConfigOption = Path("maestro.toml"),
+    n: Annotated[int, typer.Option("--lines", "-n", min=1, max=500)] = 20,
+    as_json: JsonFlag = False,
+) -> None:
+    """Last N audit lines (identifiers and hashes only — never payloads)."""
+    events = AuditTail(build_audit(load_settings(config))).execute(n)
+    if as_json:
+        console.print_json(json.dumps([e.to_dict() for e in events]))
+        return
+    if not events:
+        console.print("[yellow]audit trail is empty[/]")
+        return
+    table = Table(title=f"audit — last {len(events)} line(s)")
+    for col in ("timestamp", "actor", "action", "status", "ms", "correlation_id", "input_hash"):
+        table.add_column(col, justify="right" if col == "ms" else "left")
+    for e in events:
+        style = "green" if e.status == "ok" else "red"
+        table.add_row(
+            e.timestamp[:19],
+            e.actor,
+            e.action,
+            f"[{style}]{e.status}[/]",
+            str(e.duration_ms),
+            e.correlation_id[:12],
+            e.input_hash[:12],
+        )
+    console.print(table)
+
+
+@mcp_app.command("serve")
+def mcp_serve(config: ConfigOption = Path("maestro.toml")) -> None:
+    """Run the MCP server over stdio. Only `tools.yaml` tools are exposed; every call is audited."""
+    build_server(load_settings(config)).run(transport="stdio")
 
 
 @app.command()
