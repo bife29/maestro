@@ -12,6 +12,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versiona
 - CLI `maestro kb index | ask | status | note | export`; `demo` encadeia a KB; `doctor` mostra a KB.
 - Wiki: página **Base de conhecimento** com busca BM25 no navegador (MiniSearch) sobre `docs/data/kb.json`,
   exportado pela CLI e regenerado a cada deploy; filtros por projeto/tema, citação de fonte, equivalente na CLI.
+- Wiki (KB interativa): grafo de conhecimento (documentos ligados por similaridade de vocabulário; clique busca),
+  mapa do corpus projeto × tema (clique filtra), linha do tempo por tema e gráfico que explica o ranking BM25
+  de cada resposta com os termos reconhecidos; tudo responsivo e re-renderizado em troca de tema.
 
 ### Alterado — slice 5c, redesign da wiki
 - Design system dark-first (`docs/stylesheets/extra.css`): hero com gradient mesh animado, glass cards, KPIs,
