@@ -11,7 +11,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Clean Architecture](https://img.shields.io/badge/architecture-clean%20%7C%20import--linter-6f42c1)](specs/PLAN.md)
 
-> 🚧 **Em construção — Fases 0, 1, 2 e o observatório (5b/5c) concluídos; próxima: MCP (fase 3).** Acompanhe o progresso em [`specs/TASKS.md`](specs/TASKS.md).
+> 🚧 **Em construção — Fases 0, 1, 2, 3 e o observatório (5b/5c) concluídos; próxima: agente de code review (fase 4).** Acompanhe o progresso em [`specs/TASKS.md`](specs/TASKS.md).
 
 </div>
 
@@ -47,6 +47,8 @@ maestro kb index                  # indexa os 40 docs sintéticos (ADRs, runbook
 maestro kb ask "rotação de chave derrubou o login" -k 3   # BM25 + citações, sem LLM
 maestro kb note "texto" --title T -p projeto -t tema         # grava nota com front-matter e reindexa
 maestro observe [--end ISO]       # mede os repos de [observatory] e anexa a rodada a docs/data/observatory.json
+maestro mcp serve                 # servidor MCP (stdio): 6 tools read-only em allow-list, cada chamada auditada
+maestro audit tail -n 20          # trilha append-only (audit/AAAA-MM.jsonl): ator, ação, status, hash do input
 maestro doctor                    # checa Python, config e providers
 ```
 
@@ -90,9 +92,9 @@ Especificação: [`specs/SPEC-002-observatorio-publico.md`](specs/SPEC-002-obser
 |---|---|---|
 | 0 | Fundação: esqueleto Clean Arch, CI, qualidade, specs | ✅ 24/11 |
 | 1 | `seed` · `metrics dora` · `metrics pr-flow` · `charts` · `demo` — cobertura 95% | ✅ 25/11 |
-| 5b | **Observatório público**: provider `github_public` · `observe` · página Vega-Lite · cron semanal (custo zero) | 🚧 30/11 |
+| 5b | **Observatório público**: provider `github_public` · `observe` · página Vega-Lite · cron semanal (custo zero) | ✅ 30/11 |
 | 2 | `kb index/ask/status/note` — SQLite FTS5, 40 docs sintéticos, citações, sem LLM | ✅ 01/12 |
-| 3 | `mcp serve` (6 tools, allow-list, audit) | ⏳ |
+| 3 | `mcp serve` (6 tools read-only em `tools.yaml`) · `audit tail` (JSONL append-only) — [docs](https://bife29.github.io/maestro/mcp/) | ✅ 02/12 |
 | 4 | `review` — agente de code review governado | ⏳ |
 | 5 | Wiki (MkDocs Material + Pages), README final | ⏳ |
 | 6 | Integrações reais opcionais (GitHub, LLMs) | ⏳ |

@@ -46,6 +46,7 @@ nav:
   - Início: index.md
   - Observatório: observatorio.md
   - Base de conhecimento: conhecimento.md
+  - Servidor MCP: mcp.md
   - Governança: governanca.md
   - Roadmap: roadmap.md
 

@@ -6,8 +6,17 @@ from datetime import datetime
 from pathlib import Path
 from typing import Protocol, runtime_checkable
 
+from maestro.domain.audit import AuditEvent
 from maestro.domain.entities import Commit, Dataset, Deployment, Incident, Period, PullRequest, Repository
 from maestro.domain.knowledge import Document, IndexReport, KnowledgeStatus, SearchHit
+
+
+class AuditSink(Protocol):
+    """Append-only trail (P7). Implementations must never rewrite or delete lines."""
+
+    def append(self, event: AuditEvent) -> None: ...
+
+    def tail(self, n: int = 20) -> list[AuditEvent]: ...
 
 
 class KnowledgeStore(Protocol):

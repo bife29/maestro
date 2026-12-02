@@ -10,8 +10,8 @@ Fases independentes, cada uma com critério de "pronto" próprio (P11). A fonte 
 | **5b** | **Observatório público**: provider `github_public`, `maestro observe`, histórico append-only, página Vega-Lite, cron semanal — custo zero | ✅ 30/11/2026 |
 | **5c** | Redesign da wiki para três públicos, responsivo, "ao vivo" | ✅ 30/11/2026 |
 | 2 | Base de conhecimento (RAG): `kb index/ask/status/note/export` sobre SQLite FTS5, 40 docs sintéticos, [busca no navegador](conhecimento.md) | ✅ 01/12/2026 |
-| 3 | Servidor MCP: `mcp serve` com 6 tools em allow-list, read-only, auditadas | ⏳ próxima |
-| 4 | Agente de code review governado: state machine, gate de porte, schema, dry-run, aviso de IA, suíte de prompt-injection | ⏳ |
+| 3 | Servidor MCP: [`mcp serve`](mcp.md) com 6 tools em allow-list (`tools.yaml`), read-only, uma linha de audit por chamada; `audit tail` | ✅ 02/12/2026 |
+| 4 | Agente de code review governado: state machine, gate de porte, schema, dry-run, aviso de IA, suíte de prompt-injection | ⏳ próxima |
 | 5 | Wiki completa (arquitetura C4, ADRs, MCP), README final, release `v0.1.0` | ⏳ |
 | 6 | Integrações reais opcionais: GitHub (PRs), LLM OpenAI-compatível / Bedrock, demo real | ⏳ |
 
@@ -19,8 +19,9 @@ Fases independentes, cada uma com critério de "pronto" próprio (P11). A fonte 
 
 Um repositório com commits não é um projeto vivo. O observatório faz o Maestro **medir repositórios reais em
 público, toda semana, sem custo** — e dá à documentação um conteúdo que muda sozinho. A fase 2 veio em seguida e
-também ganhou presença na página: a mesma base que a CLI consulta é pesquisável no navegador. O MCP (fase 3) é a
-próxima prioridade funcional — `kb_search` e `kb_status` já têm backend.
+também ganhou presença na página: a mesma base que a CLI consulta é pesquisável no navegador. A fase 3 expôs tudo
+isso por [MCP](mcp.md) — o que a CLI responde, um agente agora pergunta, com auditoria. A próxima prioridade é o
+agente de code review governado (fase 4), que consome exatamente essas tools.
 
 ## Especificações
 
