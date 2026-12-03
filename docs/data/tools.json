@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "server": {
+  "name": "maestro",
+  "instructions": "Read-only engineering data for the Maestro toolkit: repositories, pull requests, DORA metrics, a lexical knowledge base with citations and the append-only audit trail. Every call is audited.\n"
+ },
+ "tools": [
+  {
+   "name": "list_repositories",
+   "read_only": true,
+   "description": "List the repositories known to the configured DevOps provider (id, name, default branch)."
+  },
+  {
+   "name": "get_pull_request",
+   "read_only": true,
+   "description": "Metadata of one pull request by id (state, author id, reviewers, sizes, timestamps). No diff content."
+  },
+  {
+   "name": "dora_metrics",
+   "read_only": true,
+   "description": "DORA metrics per repository (deployment frequency, lead time, change failure rate, MTTR) with levels."
+  },
+  {
+   "name": "kb_search",
+   "read_only": true,
+   "description": "BM25 search over the knowledge base; returns the best chunk per document with its citation."
+  },
+  {
+   "name": "kb_status",
+   "read_only": true,
+   "description": "Documents and chunks indexed, grouped by project and topic."
+  },
+  {
+   "name": "audit_tail",
+   "read_only": true,
+   "description": "Last N lines of the append-only audit trail (identifiers and hashes only, never payloads)."
+  }
+ ]
+}

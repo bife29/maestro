@@ -62,6 +62,8 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
@@ -73,6 +75,7 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/minisearch@7/dist/umd/index.min.js
   - javascripts/observatory.js
   - javascripts/kb.js
+  - javascripts/mcp.js
 
 extra_css:
   - stylesheets/extra.css

@@ -16,7 +16,11 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versiona
   a inicialização; cada chamada auditada com ator `mcp`.
 - CLI: `maestro mcp serve`, `maestro audit tail [-n] [--json]`; `infrastructure/factories.py` compartilha a
   construção de provider/KB/audit entre CLI e MCP.
-- Wiki: página **Servidor MCP** com tools, configuração para VS Code e Claude Desktop e o que o teste CA-03 prova.
+- Wiki: página **Servidor MCP** com **playground** — as seis tools executadas no navegador sobre `observatory.json` e
+  `kb.json`, fluxo animado cliente → MCPServer → allow-list → Audited → caso de uso (tool fora da lista para no
+  gate), trilha de auditoria da sessão com `input_hash` SHA-256 idêntico ao do Python (mesma serialização
+  canônica), gráfico de chamadas por tool/status, cards do manifesto; configuração VS Code/Claude em abas;
+  `docs/data/tools.json` exportado do `tools.yaml` a cada deploy.
 - Testes: `tests/unit/test_audit.py`, `tests/e2e/test_mcp_server.py` (cliente MCP em processo: lista exata, tool
   fora da lista recusada, uma linha de audit por chamada, query ausente da trilha).
 

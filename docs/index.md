@@ -15,6 +15,7 @@ hide:
 <div class="mx-actions">
 <a class="mx-btn mx-btn--primary" href="observatorio/">Ver o observatório ao vivo</a>
 <a class="mx-btn" href="conhecimento/">Perguntar à base de conhecimento</a>
+<a class="mx-btn" href="mcp/">Chamar as tools MCP</a>
 <a class="mx-btn" href="https://github.com/bife29/maestro">Código no GitHub</a>
 <a class="mx-btn" href="https://github.com/bife29/maestro/releases/latest">Release v0.1.0</a>
 </div>
@@ -67,7 +68,13 @@ DORA de FastAPI, Pydantic, Ruff, mkdocs-material, httpx e do próprio Maestro �
 </div>
 
 <div class="mx-card" markdown>
-### 📜 Governança como código
+### � Servidor MCP auditado
+Seis tools somente-leitura expostas a VS Code e Claude por **allow-list** (`tools.yaml`); cada chamada deixa uma linha **append-only** com hash do input. Chame as tools no navegador e veja a trilha nascer.
+[Experimentar →](mcp/)
+</div>
+
+<div class="mx-card" markdown>
+### �📜 Governança como código
 Constitution com 12 princípios, baseline de requisitos não-funcionais para plataformas com IA e trilha de decisões (SPEC/PLAN/TASKS) pública.
 [Governança →](governanca/)
 </div>
@@ -97,7 +104,7 @@ Dados sintéticos (`atlas-*`), determinísticos, sem credencial. Para medir repo
 | DevSecOps (gitleaks, pip-audit, cobertura, branch protection) | `.github/workflows/ci.yml` | ✅ |
 | Spec-Driven Development para agentes | `specs/` · `AGENTS.md` | ✅ |
 | RAG / base de conhecimento (SQLite FTS5, chunking por heading, citações) | `domain/knowledge.py` · `infrastructure/kb/` · [busca ao vivo](conhecimento/) | ✅ |
-| MCP server com allow-list e auditoria | fase 3 | ⏳ |
+| MCP server com allow-list e auditoria append-only | `presentation/mcp/` · `infrastructure/audit/` · [playground](mcp/) | ✅ |
 | Agente de code review governado | fase 4 | ⏳ |
 
 !!! note "Nenhum dado real de qualquer organização"
