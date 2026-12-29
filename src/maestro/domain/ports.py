@@ -9,6 +9,20 @@ from typing import Protocol, runtime_checkable
 from maestro.domain.audit import AuditEvent
 from maestro.domain.entities import Commit, Dataset, Deployment, Incident, Period, PullRequest, Repository
 from maestro.domain.knowledge import Document, IndexReport, KnowledgeStatus, SearchHit
+from maestro.domain.review import LLMRequest, LLMResponse
+
+
+class LLMProvider(Protocol):
+    """Completes a prompt under a token ceiling and timeout (NFR 5). `dry` needs no network or key (P2).
+
+    Implementations retry transient failures themselves and raise `LLMProviderError` when exhausted;
+    they never raise raw transport exceptions into the application layer.
+    """
+
+    @property
+    def name(self) -> str: ...
+
+    def complete(self, request: LLMRequest) -> LLMResponse: ...
 
 
 class AuditSink(Protocol):
