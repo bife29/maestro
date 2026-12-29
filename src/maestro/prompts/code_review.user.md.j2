@@ -22,7 +22,7 @@ description: |
 <<<DATA:knowledge_base
 {% if citations -%}
 {% for c in citations -%}
-[{{ loop.index }}] {{ c.source }} — {{ c.heading }}
+{{ c.source }} — {{ c.heading }}
 {{ c.text }}
 
 {% endfor -%}

@@ -21,6 +21,8 @@ from maestro.domain.entities import PullRequest
 
 SCHEMA_VERSION = "1"
 MAX_FINDINGS = 50
+# RN-05: data enters the user prompt only between these delimiters, never in the system prompt.
+DATA_BLOCK_OPEN, DATA_BLOCK_CLOSE = "<<<DATA:", ">>>"
 
 
 class Verdict(StrEnum):

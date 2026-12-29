@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from maestro.domain.ports import AuditSink, DevOpsProvider
+from maestro.domain.ports import AuditSink, DevOpsProvider, LLMProvider
 from maestro.infrastructure.audit.jsonl_append_only import JsonlAppendOnlyAuditSink
 from maestro.infrastructure.config import Settings
 from maestro.infrastructure.devops.github_public import GitHubPublicOptions, GitHubPublicProvider
 from maestro.infrastructure.devops.local_json import LocalJsonProvider
 from maestro.infrastructure.kb.markdown_source import MarkdownFolderSource
 from maestro.infrastructure.kb.sqlite_fts5 import SqliteFts5Store
+from maestro.infrastructure.llm.dry import DryLLMProvider
 
 
 def build_provider(settings: Settings) -> DevOpsProvider:
@@ -38,3 +39,13 @@ def build_kb(settings: Settings) -> tuple[MarkdownFolderSource, SqliteFts5Store]
 
 def build_audit(settings: Settings) -> AuditSink:
     return JsonlAppendOnlyAuditSink(settings.audit.dir)
+
+
+def build_llm(settings: Settings) -> LLMProvider:
+    if settings.llm.provider == "dry":
+        return DryLLMProvider()
+    msg = (
+        f"Unknown llm.provider {settings.llm.provider!r} — only 'dry' is available in this version "
+        "('openai_compatible' and 'bedrock' arrive in phase 6)."
+    )
+    raise ValueError(msg)

@@ -27,6 +27,8 @@ from maestro.domain.entities import PullRequest
 from maestro.domain.knowledge import SearchHit
 from maestro.domain.ports import AuditSink, Clock, DevOpsProvider, KnowledgeStore, LLMProvider
 from maestro.domain.review import (
+    DATA_BLOCK_CLOSE,
+    DATA_BLOCK_OPEN,
     GateResult,
     LLMProviderError,
     LLMRequest,
@@ -45,7 +47,7 @@ from maestro.domain.review import (
 )
 
 PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
-DATA_OPEN, DATA_CLOSE = "<<<DATA:", ">>>"
+DATA_OPEN, DATA_CLOSE = DATA_BLOCK_OPEN, DATA_BLOCK_CLOSE
 AI_NOTICE = (
     "> ⚠️ **Parecer gerado por IA (maestro).** Apoio à revisão humana, não substituto: a saída do modelo foi "
     "validada contra schema (RN-01) e política de aprovação (RN-03), mas a decisão final é de quem revisa."
@@ -167,7 +169,7 @@ def build_user_prompt(
     }
     safe_citations = [
         {
-            "source": f"{c.ref} {c.source}",
+            "source": f"{c.ref} {c.source.split('#', 1)[0]}",
             "heading": _neutralise_delimiters(c.heading),
             "text": _neutralise_delimiters(_clip(c.text, options.max_citation_chars)),
         }
@@ -465,10 +467,9 @@ def render_markdown(
 
     lines += ["## Fontes consultadas (base de conhecimento)", ""]
     if citations:
-        lines += [
-            f"- {c.ref} **{_md(c.title)}** → {_md(c.heading)} — `{c.source.split('#', 1)[0]}`"
-            for c in citations
-        ]
+        for c in citations:
+            where = "" if c.heading == c.title else f" → {_md(c.heading)}"
+            lines.append(f"- {c.ref} **{_md(c.title)}**{where} — `{c.source.split('#', 1)[0]}`")
     else:
         lines.append("- Nenhuma (etapa `ground` não executada ou sem resultado).")
     lines.append("")
