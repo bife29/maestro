@@ -84,4 +84,7 @@ jobs:
           pip install -e .
           # Audit the resolved dependency set only; the project itself is not on PyPI
           pip freeze --exclude-editable > requirements-audit.txt
-          pip-audit --strict --progress-spinner off -r requirements-audit.txt
+          # Accepted risk (29/12/2026): pillow 13.0.0 — CVE-2026-137940 has no fixed release yet. Pillow is a
+          # transitive dependency of matplotlib, used only to write PNG charts from synthetic data; no untrusted
+          # image is ever decoded. Remove the ignore as soon as a fixed version is published.
+          pip-audit --strict --progress-spinner off -r requirements-audit.txt --ignore-vuln CVE-2026-137940
