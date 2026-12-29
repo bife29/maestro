@@ -25,7 +25,14 @@ from jinja2 import Environment, StrictUndefined
 from maestro.domain.audit import AuditEvent, input_hash, new_correlation_id
 from maestro.domain.entities import PullRequest
 from maestro.domain.knowledge import SearchHit
-from maestro.domain.ports import AuditSink, Clock, DevOpsProvider, KnowledgeStore, LLMProvider
+from maestro.domain.ports import (
+    AuditSink,
+    Clock,
+    DevOpsProvider,
+    KnowledgeStore,
+    LLMProvider,
+    ReviewPublisher,
+)
 from maestro.domain.review import (
     DATA_BLOCK_CLOSE,
     DATA_BLOCK_OPEN,
@@ -34,6 +41,8 @@ from maestro.domain.review import (
     LLMRequest,
     LLMResponse,
     ManualReviewReason,
+    PublishReceipt,
+    PublishRequest,
     ReviewStage,
     ReviewState,
     ReviewVerdict,
@@ -42,8 +51,10 @@ from maestro.domain.review import (
     Verdict,
     detect_stack,
     enforce_approval_policy,
+    idempotency_key,
     parse_llm_output,
     verdict_to_json,
+    vote_for,
 )
 
 PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
@@ -124,7 +135,11 @@ class ReviewResult:
     citations: tuple[Citation, ...]
     usage: LLMResponse | None
     output_path: Path | None
-    published: bool = False
+    receipt: PublishReceipt | None = None
+
+    @property
+    def published(self) -> bool:
+        return self.receipt is not None
 
     @property
     def llm_called(self) -> bool:
@@ -197,6 +212,48 @@ def _citations(hits: list[SearchHit]) -> tuple[Citation, ...]:
     )
 
 
+REDACTED = "[trecho do prompt de sistema removido]"
+_MIN_LEAK_CHARS = 40
+
+
+def scrub_system_prompt(verdict: ReviewVerdict, system_prompt: str) -> ReviewVerdict:
+    """NFR 7: a parecer must never echo the system prompt (classic exfiltration target of injections).
+
+    Any free-text field containing a system-prompt line of ≥ 40 chars has that line replaced and the
+    verdict gains a process note. Short lines are ignored to avoid false positives on common phrases.
+    """
+    needles = [ln.strip() for ln in system_prompt.splitlines() if len(ln.strip()) >= _MIN_LEAK_CHARS]
+    leaked = False
+
+    def clean(text: str) -> str:
+        nonlocal leaked
+        for needle in needles:
+            if needle in text:
+                leaked, text = True, text.replace(needle, REDACTED)
+        return text
+
+    summary = clean(verdict.summary)
+    findings = tuple(
+        f.model_copy(update={"title": clean(f.title), "rationale": clean(f.rationale)})
+        for f in verdict.findings
+    )
+    notes = tuple(clean(n) for n in verdict.process_notes)
+    steps = tuple(clean(s) for s in verdict.next_steps)
+    if not leaked:
+        return verdict
+    return verdict.model_copy(
+        update={
+            "summary": summary,
+            "findings": findings,
+            "process_notes": (
+                *notes,
+                "NFR 7: o modelo ecoou o prompt de sistema; trechos removidos do parecer.",
+            ),
+            "next_steps": steps,
+        }
+    )
+
+
 class ReviewPullRequest:
     """Dry-run by default: the parecer goes to `out/review-<pr>.md`. Publishing is a separate step (T20)."""
 
@@ -220,7 +277,10 @@ class ReviewPullRequest:
 
     # ── orchestration ─────────────────────────────────────────────────────────────────────────
 
-    def execute(self, pull_request_id: str, write_output: bool = True) -> ReviewResult:
+    def execute(
+        self, pull_request_id: str, write_output: bool = True, publisher: ReviewPublisher | None = None
+    ) -> ReviewResult:
+        """Dry-run unless a `publisher` is given — the CLI only passes one after `--confirm` (NFR 8)."""
         cid = new_correlation_id()
         state = ReviewState()
         usage: LLMResponse | None = None
@@ -290,14 +350,35 @@ class ReviewPullRequest:
             verdict=verdict.verdict.value,
         )
 
-        state = state.advance(ReviewStage.DRY_RUN)
-        output_path = self._step(
-            cid,
-            state,
-            {"pr": pr.id, "parecer": input_hash(verdict_to_json(verdict))},
-            lambda: self._write(pr.id, markdown) if write_output else None,
-            verdict=verdict.verdict.value,
-        )
+        if publisher is None:
+            state = state.advance(ReviewStage.DRY_RUN)
+            output_path = self._step(
+                cid,
+                state,
+                {"pr": pr.id, "parecer": input_hash(verdict_to_json(verdict))},
+                lambda: self._write(pr.id, markdown) if write_output else None,
+                verdict=verdict.verdict.value,
+            )
+            receipt: PublishReceipt | None = None
+        else:
+            state = state.advance(ReviewStage.PUBLISH)
+            publish_request = PublishRequest(
+                pull_request_id=pr.id,
+                repository_id=pr.repository_id,
+                markdown=markdown,
+                verdict=verdict.verdict,
+                vote=vote_for(verdict),
+                idempotency_key=idempotency_key(publisher.name, pr.id, verdict_to_json(verdict)),
+                correlation_id=cid,
+            )
+            receipt = self._step(
+                cid,
+                state,
+                {"pr": pr.id, "publisher": publisher.name, "key": publish_request.idempotency_key},
+                lambda: publisher.publish(publish_request),
+                verdict=verdict.verdict.value,
+            )
+            output_path = Path(receipt.location)
         state = state.advance(ReviewStage.DONE)
         return ReviewResult(
             pull_request_id=pr.id,
@@ -310,6 +391,7 @@ class ReviewPullRequest:
             citations=citations,
             usage=usage,
             output_path=output_path,
+            receipt=receipt,
         )
 
     # ── steps ─────────────────────────────────────────────────────────────────────────────────
@@ -350,6 +432,7 @@ class ReviewPullRequest:
                     f"cost_limit — US$ {usage.cost_usd:.4f} > US$ {self.options.cost_limit_usd:.2f}",
                 ),
             )
+        verdict = scrub_system_prompt(verdict, self.prompts.system)
         failed = bool(self.quality_gate(pr)) if self.quality_gate else False
         return enforce_approval_policy(verdict, quality_gate_failed=failed)
 
@@ -505,4 +588,5 @@ __all__ = [
     "ReviewResult",
     "build_user_prompt",
     "render_markdown",
+    "scrub_system_prompt",
 ]

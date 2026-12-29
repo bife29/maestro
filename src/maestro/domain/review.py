@@ -8,6 +8,7 @@ in the right KB documents, and the explicit state machine of the pipeline. No I/
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections import Counter
@@ -368,3 +369,59 @@ def verdict_to_json(verdict: ReviewVerdict) -> str:
     """Canonical JSON used for hashing (RN-04 idempotency) and for the dry provider's output."""
     payload: dict[str, Any] = verdict.model_dump(mode="json")
     return json.dumps(payload, ensure_ascii=False, sort_keys=True)
+
+
+# ── Publication (RN-04, NFR 8) ────────────────────────────────────────────────────────────────────
+
+
+class Vote(StrEnum):
+    APPROVE = "approve"
+    APPROVE_WITH_SUGGESTIONS = "approve_with_suggestions"
+    REJECT = "reject"
+
+
+_VOTE_FOR_VERDICT: dict[Verdict, Vote | None] = {
+    Verdict.APROVADO: Vote.APPROVE,
+    Verdict.APROVADO_COM_RESSALVA: Vote.APPROVE_WITH_SUGGESTIONS,
+    Verdict.REPROVADO: Vote.REJECT,
+    Verdict.REVISAO_MANUAL: None,
+}
+
+
+def vote_for(verdict: ReviewVerdict) -> Vote | None:
+    """Vote the publication may carry. Manual review never votes; nothing here auto-approves a blocker."""
+    return _VOTE_FOR_VERDICT[verdict.verdict] if verdict.allows_vote else None
+
+
+def idempotency_key(provider: str, pull_request_id: str, parecer_json: str) -> str:
+    """RN-04: `(provider, pr_id, sha256(parecer))` collapsed into one stable key.
+
+    `parecer_json` is the canonical verdict (`verdict_to_json`), not the rendered Markdown: the Markdown
+    carries per-run metadata (correlation id, timestamp) that must not defeat idempotency.
+    """
+    digest = hashlib.sha256(parecer_json.encode("utf-8")).hexdigest()
+    return hashlib.sha256(f"{provider}\n{pull_request_id}\n{digest}".encode()).hexdigest()
+
+
+@dataclass(frozen=True, slots=True)
+class PublishRequest:
+    pull_request_id: str
+    repository_id: str
+    markdown: str
+    verdict: Verdict
+    vote: Vote | None
+    idempotency_key: str
+    correlation_id: str
+
+
+@dataclass(frozen=True, slots=True)
+class PublishReceipt:
+    provider: str
+    created: bool  # False when the same parecer was already published (idempotent replay)
+    location: str  # URL, path or id where the parecer lives
+    vote_applied: Vote | None
+    idempotency_key: str
+
+
+class PublishError(RuntimeError):
+    """Publication refused or failed with a message safe to show the operator (never a token)."""

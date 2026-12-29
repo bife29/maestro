@@ -9,7 +9,7 @@ from typing import Protocol, runtime_checkable
 from maestro.domain.audit import AuditEvent
 from maestro.domain.entities import Commit, Dataset, Deployment, Incident, Period, PullRequest, Repository
 from maestro.domain.knowledge import Document, IndexReport, KnowledgeStatus, SearchHit
-from maestro.domain.review import LLMRequest, LLMResponse
+from maestro.domain.review import LLMRequest, LLMResponse, PublishReceipt, PublishRequest
 
 
 class LLMProvider(Protocol):
@@ -23,6 +23,20 @@ class LLMProvider(Protocol):
     def name(self) -> str: ...
 
     def complete(self, request: LLMRequest) -> LLMResponse: ...
+
+
+class ReviewPublisher(Protocol):
+    """The only write path of the toolkit (RN-04, NFR 8). Kept apart from `DevOpsProvider` so the
+    read-only surface exposed through MCP can never publish by accident.
+
+    Must be idempotent on `request.idempotency_key`: a second identical publication returns a receipt
+    with `created=False` and creates nothing.
+    """
+
+    @property
+    def name(self) -> str: ...
+
+    def publish(self, request: PublishRequest) -> PublishReceipt: ...
 
 
 class AuditSink(Protocol):

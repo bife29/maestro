@@ -94,6 +94,7 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests"]
 addopts = "-q --strict-markers --cov=maestro --cov-report=term-missing --cov-report=xml"
 markers = ["security: prompt-injection and hardening suites", "e2e: end-to-end CLI flows"]
 

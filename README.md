@@ -11,7 +11,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Clean Architecture](https://img.shields.io/badge/architecture-clean%20%7C%20import--linter-6f42c1)](specs/PLAN.md)
 
-> 🚧 **Em construção — Fases 0, 1, 2, 3 e o observatório (5b/5c) concluídos; próxima: agente de code review (fase 4).** Acompanhe o progresso em [`specs/TASKS.md`](specs/TASKS.md).
+> 🚧 **Em construção — Fases 0, 1, 2, 3, 4 e o observatório (5b/5c) concluídos; próxima: wiki final e release (fase 5).** Acompanhe o progresso em [`specs/TASKS.md`](specs/TASKS.md).
 
 </div>
 
@@ -35,7 +35,7 @@ LLMs) são opcionais.
 git clone https://github.com/bife29/maestro && cd maestro
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-maestro demo        # seed → métricas DORA → fluxo de PR → 4 gráficos em docs/assets/charts/
+maestro demo        # seed → métricas DORA → fluxo de PR → 4 gráficos → kb index/ask → review PR-07 (dry-run)
 ```
 
 ```text
@@ -46,6 +46,9 @@ maestro charts                    # PNGs: tendência DORA, distribuição de PR,
 maestro kb index                  # indexa os 40 docs sintéticos (ADRs, runbooks, post-mortems, padrão, baseline)
 maestro kb ask "rotação de chave derrubou o login" -k 3   # BM25 + citações, sem LLM
 maestro kb note "texto" --title T -p projeto -t tema         # grava nota com front-matter e reindexa
+maestro review PR-07 [--show]     # agente governado: gate de porte → KB → LLM (dry) → schema → parecer em out/
+maestro review PR-13              # 80 arquivos → REVISAO_MANUAL sem chamar o modelo (gate de porte)
+maestro review PR-07 --confirm    # publica (local: out/published/, idempotente); --publish-to github exige MAESTRO_BOT_TOKEN
 maestro observe [--end ISO]       # mede os repos de [observatory] e anexa a rodada a docs/data/observatory.json
 maestro mcp serve                 # servidor MCP (stdio): 6 tools read-only em allow-list, cada chamada auditada
 maestro audit tail -n 20          # trilha append-only (audit/AAAA-MM.jsonl): ator, ação, status, hash do input
@@ -64,8 +67,8 @@ maestro doctor                    # checa Python, config e providers
 | **Métricas DORA & fluxo de PR** | `application/dora.py`, `application/pr_flow.py`, gráficos em `docs/assets/charts/` | 1 |
 | **RAG / base de conhecimento** | `domain/knowledge.py` (chunking por heading) · `infrastructure/kb/sqlite_fts5.py` (BM25, melhor trecho por documento, filtros) · `kb index/ask/status/note` | 2 |
 | **MCP (Model Context Protocol)** | `presentation/mcp/server.py` + `tools.yaml` (allow-list, read-only, audit) | 3 |
-| **Orquestração de agentes com governança** | `application/review_pipeline.py` (state machine, gate de porte, schema, dry-run, aviso de IA) | 4 |
-| **Segurança de agentes** | prompt-injection suite, auditoria append-only, limites de custo/chamadas | 4 |
+| **Orquestração de agentes com governança** | `domain/review.py` (schema do verdicto, RN-01/02/03, state machine) · `application/review.py` (gate de porte, KB, LLM, render, publicação idempotente, dry-run, aviso de IA) · `maestro review` | 4 |
+| **Segurança de agentes** | `tests/security/test_prompt_injection.py` (32 casos), prompt de sistema estático + blocos `<<<DATA:…>>>`, redação de eco do prompt, auditoria append-only, teto de custo, `MAESTRO_BOT_TOKEN` | 4 |
 | **Clean Architecture & qualidade** | `import-linter`, mypy strict no domínio, hypothesis, ruff, gitleaks, pip-audit | 0 |
 | **SDD — Spec-Driven Development** | [`specs/`](specs/) · [`AGENTS.md`](AGENTS.md) · `.github/agents` · `.github/instructions` | 0, 4 |
 | **Integrações plugáveis** | providers `local` · `github_public` · `github` · `azure_devops` · LLM `dry` · `openai_compatible` · `bedrock` | 5b, 6 |
@@ -95,7 +98,7 @@ Especificação: [`specs/SPEC-002-observatorio-publico.md`](specs/SPEC-002-obser
 | 5b | **Observatório público**: provider `github_public` · `observe` · página Vega-Lite · cron semanal (custo zero) | ✅ 30/11 |
 | 2 | `kb index/ask/status/note` — SQLite FTS5, 40 docs sintéticos, citações, sem LLM | ✅ 01/12 |
 | 3 | `mcp serve` (6 tools read-only em `tools.yaml`) · `audit tail` (JSONL append-only) — [docs](https://bife29.github.io/maestro/mcp/) | ✅ 02/12 |
-| 4 | `review` — agente de code review governado | ⏳ |
+| 4 | `review` — agente de code review governado: gate → KB → LLM (`dry`) → schema → parecer; `--confirm` idempotente; suíte de prompt-injection; `.github/agents` + `instructions` | ✅ 29/12 |
 | 5 | Wiki (MkDocs Material + Pages), README final | ⏳ |
 | 6 | Integrações reais opcionais (GitHub, LLMs) | ⏳ |
 

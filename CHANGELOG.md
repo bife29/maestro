@@ -4,6 +4,30 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versiona
 
 ## [Unreleased]
 
+### Adicionado — Fase 4, agente de code review governado
+- `domain/review.py`: `Verdict` (4 verdictos), `Finding`, `ReviewVerdict` (pydantic congelado, `extra="forbid"`,
+  `REVISAO_MANUAL` exige motivo), `parse_llm_output` (RN-01: qualquer falha → `REVISAO_MANUAL/schema_invalid`),
+  `enforce_approval_policy` (RN-03), `SizeGate` (RN-02), `detect_stack`, state machine `ReviewStage`/`ReviewState`,
+  `LLMRequest`/`LLMResponse`, `Vote`/`vote_for`, `idempotency_key` (RN-04), `PublishRequest`/`PublishReceipt`;
+  portas `LLMProvider` e `ReviewPublisher` (separada do `DevOpsProvider`, que segue read-only).
+- `application/review.py`: `ReviewPullRequest` — `collect → gate → ground → analyze → validate → render →
+  dry_run | publish → done`; gate reprovado e erro de provider nunca chegam ao modelo/usuário como exceção; teto de
+  custo; `scrub_system_prompt` (NFR 7); um `AuditEvent` por etapa com ids/hashes apenas (RN-06); render Markdown
+  com aviso de IA e rodapé de custo/correlation_id/hash.
+- `src/maestro/prompts/`: `code_review.system.md` (estático, `prompt_version: cr-1`) e `code_review.user.md.j2`
+  com blocos `<<<DATA:pull_request | diff | knowledge_base>>>`; delimitadores vindos de dado são neutralizados (RN-05).
+- `infrastructure/llm/dry.py`: provider determinístico que lê o **mesmo prompt** de um modelo real e aplica 4
+  heurísticas (segredo → blocker, SQL concatenado → high, `except: pass` → medium, arquivo novo sem teste → low),
+  cada achado citando a fonte da KB; `infrastructure/devops/local_publisher.py`: publicação idempotente em
+  `out/published/` com sidecar de voto; `MAESTRO_BOT_TOKEN` obrigatório para alvos remotos (identidade própria).
+- CLI: `maestro review <PR> [--out] [--show] [--json] [--confirm] [--publish-to local|github]`; `maestro demo`
+  termina com `review PR-07`.
+- `.github/agents/code-reviewer.agent.md`, `.github/instructions/security-baseline.instructions.md` (S1–S10),
+  `.github/instructions/python-architecture.instructions.md` (A1–A9), `.github/PULL_REQUEST_TEMPLATE.md`.
+- Testes: `tests/unit/test_review_domain.py` (33), `test_review_pipeline.py` (10), `test_llm_dry.py` (7),
+  `test_review_publish.py` (10), `tests/security/test_prompt_injection.py` (32, marker `security`),
+  `tests/e2e/test_cli_review.py`; fakes compartilhados em `tests/fakes_review.py`. 160 testes, cobertura 95 %.
+
 ### Adicionado — Fase 3, servidor MCP e auditoria
 - `domain/audit.py`: `AuditEvent` (identificadores, hashes e números — nunca payload, RN-06), `new_correlation_id`,
   `input_hash`; porta `AuditSink`.

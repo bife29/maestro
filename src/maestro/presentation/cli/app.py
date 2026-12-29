@@ -31,10 +31,11 @@ from maestro.application.seed import GenerateSeed
 from maestro.application.seed_docs import write_docs
 from maestro.domain.metrics import DoraLevel
 from maestro.domain.ports import DevOpsProvider
+from maestro.domain.review import PublishError
 from maestro.infrastructure.charts.matplotlib_png import MatplotlibChartRenderer
 from maestro.infrastructure.config import Settings, load_settings
 from maestro.infrastructure.devops.local_json import LocalJsonDatasetWriter
-from maestro.infrastructure.factories import build_audit, build_kb, build_llm, build_provider
+from maestro.infrastructure.factories import build_audit, build_kb, build_llm, build_provider, build_publisher
 from maestro.infrastructure.kb.markdown_source import MarkdownFolderSource
 from maestro.infrastructure.kb.sqlite_fts5 import SqliteFts5Store
 from maestro.presentation.mcp.server import build_server
@@ -384,16 +385,29 @@ def review(
     *,
     config: ConfigOption = Path("maestro.toml"),
     out: Annotated[Path | None, typer.Option("--out", "-o", help="Folder for the dry-run parecer.")] = None,
+    confirm: Annotated[
+        bool, typer.Option("--confirm", help="Publish the parecer (default is dry-run). Human decision.")
+    ] = False,
+    publish_to: Annotated[
+        str, typer.Option("--publish-to", help="Publication target: local (out/published) or github.")
+    ] = "local",
     show: Annotated[bool, typer.Option("--show", help="Print the rendered Markdown.")] = False,
     as_json: JsonFlag = False,
 ) -> None:
-    """Governed code review: gate → KB → LLM → schema → parecer (dry-run; nothing is published)."""
+    """Governed code review: gate → KB → LLM → schema → parecer. Dry-run unless --confirm."""
     settings = load_settings(config)
     _, store = _kb(settings)
     try:
         llm = build_llm(settings)
     except ValueError as exc:
         raise typer.BadParameter(str(exc)) from exc
+    publisher = None
+    if confirm:
+        try:
+            publisher = build_publisher(publish_to, (out or Path("out")) / "published")
+        except PublishError as exc:
+            console.print(f"[red]✗[/] {exc}")
+            raise typer.Exit(code=2) from exc
     options = ReviewOptions(
         max_files=settings.review.max_files,
         max_lines=settings.review.max_lines,
@@ -405,12 +419,16 @@ def review(
     )
     use_case = ReviewPullRequest(_provider(settings), store, llm, build_audit(settings), options=options)
     try:
-        result = use_case.execute(pull_request_id)
+        result = use_case.execute(pull_request_id, publisher=publisher)
     except PullRequestNotFoundError as exc:
         console.print(f"[red]✗[/] {exc}")
         raise typer.Exit(code=1) from exc
+    except PublishError as exc:
+        console.print(f"[red]✗[/] publication failed: {exc}")
+        raise typer.Exit(code=2) from exc
 
     if as_json:
+        receipt = result.receipt
         console.print_json(
             json.dumps(
                 {
@@ -422,8 +440,11 @@ def review(
                     "citations": [c.source for c in result.citations],
                     "correlation_id": result.correlation_id,
                     "output_path": str(result.output_path) if result.output_path else None,
+                    "published": result.published,
+                    "receipt": asdict(receipt) if receipt else None,
                 },
                 ensure_ascii=False,
+                default=str,
             )
         )
         return
@@ -446,7 +467,12 @@ def review(
     if verdict.manual_review_reason:
         console.print(f"   [magenta]manual review:[/] {verdict.manual_review_reason.value}")
     console.print(f"[dim]correlation_id {result.correlation_id}[/]")
-    if result.output_path:
+    if result.receipt:
+        r = result.receipt
+        state = "published" if r.created else "already published (idempotent, nothing created)"
+        vote = f" · vote {r.vote_applied.value}" if r.vote_applied else " · no vote (manual review)"
+        console.print(f"[green]✓[/] {state} via [bold]{r.provider}[/] → {r.location}{vote}")
+    elif result.output_path:
         console.print(f"[green]✓[/] parecer (dry-run) → [bold]{result.output_path}[/]")
     if show:
         console.print(result.markdown, markup=False)
