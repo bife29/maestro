@@ -10,7 +10,7 @@ hide:
 
 # Pergunte à base de conhecimento
 
-<p class="mx-lead">Os mesmos <strong>40 documentos sintéticos</strong> que o <code>maestro kb ask</code> consulta — ADRs, runbooks, post-mortems, padrão arquitetural e baseline de segurança de uma empresa fictícia — pesquisáveis aqui, no seu navegador, com <strong>citação de fonte e seção</strong>. Sem backend, sem LLM: recuperação lexical determinística. A síntese por agente chega na fase 4.</p>
+<p class="mx-lead">Os mesmos <strong>40 documentos sintéticos</strong> que o <code>maestro kb ask</code> consulta — ADRs, runbooks, post-mortems, padrão arquitetural e baseline de segurança de uma empresa fictícia — pesquisáveis aqui, no seu navegador, com <strong>citação de fonte e seção</strong>. Sem backend, sem LLM: recuperação lexical determinística. É exatamente o que o <a href="../revisao/">agente de revisão</a> cita como fundamento dos achados.</p>
 
 <div class="mx-actions">
 <span class="mx-live" id="kb-live"><span class="mx-dot" aria-hidden="true"></span><span>carregando…</span></span>
@@ -63,4 +63,4 @@ hide:
 | Resposta | trechos + fonte (`arquivo > seção`), sem LLM | igual |
 
 !!! note "Por que sem LLM nesta fase"
-    Recuperação precisa ser **auditável e reprodutível** antes de qualquer síntese. O agente de revisão (fase 4) vai citar exatamente estes trechos como fundamento dos achados — se a busca não for confiável, a resposta do agente não é.
+    Recuperação precisa ser **auditável e reprodutível** antes de qualquer síntese. O [agente de revisão](revisao.md) cita exatamente estes trechos como fundamento dos achados (`[n] caminho#seção` em cada linha do parecer) — se a busca não for confiável, a resposta do agente não é.
