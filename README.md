@@ -13,9 +13,29 @@
 
 > 🚧 **Em construção — Fases 0, 1, 2, 3, 4 e o observatório (5b/5c) concluídos; próxima: wiki final e release (fase 5).** Acompanhe o progresso em [`specs/TASKS.md`](specs/TASKS.md).
 
+**🧪 [Teste o agente de code review no navegador →](https://bife29.github.io/maestro/revisao/#simulador)**
+cole código · tente prompt injection · adultere a resposta do modelo · publique duas vezes — sem instalar nada
+
 </div>
 
 ---
+
+## Experimente sem instalar nada
+
+A wiki não é só documentação: as capacidades do Maestro rodam **no navegador**, sobre os mesmos prompts, a
+mesma base de conhecimento e o mesmo manifesto de tools exportados do pacote a cada deploy. Zero backend, zero
+credencial, zero custo.
+
+| Demo ao vivo | O que você pode fazer | Link |
+|---|---|---|
+| **Agente de code review** | Colar um trecho de código e ver o pipeline inteiro acender (gate → KB → prompt blindado → schema → política → parecer com aviso de IA → auditoria). Tentar enganá-lo com prompt injection — os delimitadores injetados aparecem **neutralizados**. Forçar um `APROVADO` adulterado — o schema recusa e cai em `REVISAO_MANUAL`, sem voto. Publicar duas vezes e ver a idempotência pelo hash. | [Simulador →](https://bife29.github.io/maestro/revisao/#simulador) |
+| **Observatório DORA** | Métricas de FastAPI, Pydantic, Ruff, mkdocs-material, httpx e do próprio Maestro, recalculadas toda semana por cron, com proxies declarados. | [Observatório →](https://bife29.github.io/maestro/observatorio/) |
+| **Base de conhecimento (RAG)** | Perguntar em linguagem natural aos 40 documentos sintéticos e ver o ranking BM25 explicado, com citação de fonte. | [Perguntar →](https://bife29.github.io/maestro/conhecimento/) |
+| **Servidor MCP** | Chamar as 6 tools com a assinatura real, ver uma tool fora da allow-list parar no gate e a trilha de auditoria nascer com o mesmo `input_hash` SHA-256 do Python. | [Playground →](https://bife29.github.io/maestro/mcp/) |
+
+> Para avaliadores técnicos: o simulador do agente é um **port fiel** de [`application/review.py`](src/maestro/application/review.py)
+> e [`infrastructure/llm/dry.py`](src/maestro/infrastructure/llm/dry.py) — mesmas regras (RN-01…RN-06), mesmas heurísticas,
+> mesma função de citação. O código está em [`docs/javascripts/revisao.js`](docs/javascripts/revisao.js).
 
 ## Por que isto existe
 
@@ -67,8 +87,8 @@ maestro doctor                    # checa Python, config e providers
 | **Métricas DORA & fluxo de PR** | `application/dora.py`, `application/pr_flow.py`, gráficos em `docs/assets/charts/` | 1 |
 | **RAG / base de conhecimento** | `domain/knowledge.py` (chunking por heading) · `infrastructure/kb/sqlite_fts5.py` (BM25, melhor trecho por documento, filtros) · `kb index/ask/status/note` | 2 |
 | **MCP (Model Context Protocol)** | `presentation/mcp/server.py` + `tools.yaml` (allow-list, read-only, audit) | 3 |
-| **Orquestração de agentes com governança** | `domain/review.py` (schema do verdicto, RN-01/02/03, state machine) · `application/review.py` (gate de porte, KB, LLM, render, publicação idempotente, dry-run, aviso de IA) · `maestro review` | 4 |
-| **Segurança de agentes** | `tests/security/test_prompt_injection.py` (32 casos), prompt de sistema estático + blocos `<<<DATA:…>>>`, redação de eco do prompt, auditoria append-only, teto de custo, `MAESTRO_BOT_TOKEN` | 4 |
+| **Orquestração de agentes com governança** | `domain/review.py` (schema do verdicto, RN-01/02/03, state machine) · `application/review.py` (gate de porte, KB, LLM, render, publicação idempotente, dry-run, aviso de IA) · `maestro review` · [simulador no navegador](https://bife29.github.io/maestro/revisao/#simulador) | 4 |
+| **Segurança de agentes** | `tests/security/test_prompt_injection.py` (32 casos), prompt de sistema estático + blocos `<<<DATA:…>>>`, redação de eco do prompt, auditoria append-only, teto de custo, `MAESTRO_BOT_TOKEN` · [tente enganar o agente](https://bife29.github.io/maestro/revisao/#simulador) | 4 |
 | **Clean Architecture & qualidade** | `import-linter`, mypy strict no domínio, hypothesis, ruff, gitleaks, pip-audit | 0 |
 | **SDD — Spec-Driven Development** | [`specs/`](specs/) · [`AGENTS.md`](AGENTS.md) · `.github/agents` · `.github/instructions` | 0, 4 |
 | **Integrações plugáveis** | providers `local` · `github_public` · `github` · `azure_devops` · LLM `dry` · `openai_compatible` · `bedrock` | 5b, 6 |
@@ -98,7 +118,7 @@ Especificação: [`specs/SPEC-002-observatorio-publico.md`](specs/SPEC-002-obser
 | 5b | **Observatório público**: provider `github_public` · `observe` · página Vega-Lite · cron semanal (custo zero) | ✅ 30/11 |
 | 2 | `kb index/ask/status/note` — SQLite FTS5, 40 docs sintéticos, citações, sem LLM | ✅ 01/12 |
 | 3 | `mcp serve` (6 tools read-only em `tools.yaml`) · `audit tail` (JSONL append-only) — [docs](https://bife29.github.io/maestro/mcp/) | ✅ 02/12 |
-| 4 | `review` — agente de code review governado: gate → KB → LLM (`dry`) → schema → parecer; `--confirm` idempotente; suíte de prompt-injection; `.github/agents` + `instructions` | ✅ 29/12 |
+| 4 | `review` — agente de code review governado: gate → KB → LLM (`dry`) → schema → parecer; `--confirm` idempotente; suíte de prompt-injection; `.github/agents` + `instructions` — [simulador no navegador](https://bife29.github.io/maestro/revisao/#simulador) | ✅ 29/12 |
 | 5 | Wiki (MkDocs Material + Pages), README final | ⏳ |
 | 6 | Integrações reais opcionais (GitHub, LLMs) | ⏳ |
 

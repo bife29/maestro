@@ -27,6 +27,14 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versiona
 - Testes: `tests/unit/test_review_domain.py` (33), `test_review_pipeline.py` (10), `test_llm_dry.py` (7),
   `test_review_publish.py` (10), `tests/security/test_prompt_injection.py` (32, marker `security`),
   `tests/e2e/test_cli_review.py`; fakes compartilhados em `tests/fakes_review.py`. 160 testes, cobertura 95 %.
+- Wiki: página **Agente de revisão** com **simulador ao vivo** — o pipeline `collect → gate → ground → analyze →
+  validate → render → dry_run | publish` portado para o navegador (`docs/javascripts/revisao.js`) sobre os **mesmos
+  prompts** (`docs/data/prompts.json`, exportado de `src/maestro/prompts/` a cada deploy) e a mesma `kb.json`; cole
+  código (1 arquivo, ≤ 120 linhas / 4.000 caracteres), veja cada etapa acender, o prompt de usuário com delimitadores
+  injetados neutralizados, o JSON bruto do provider `dry`, o parecer com aviso de IA e a trilha de auditoria com
+  `input_hash` SHA-256; presets (PR-07, limpa, `except: pass`, prompt injection, PR gigante), botão para **adulterar a
+  resposta do modelo** (cai em `schema_invalid` → `REVISAO_MANUAL`, nada é votado) e `--confirm` idempotente. Sem
+  rede, sem backend, sem LLM — custo zero de infra.
 
 ### Adicionado — Fase 3, servidor MCP e auditoria
 - `domain/audit.py`: `AuditEvent` (identificadores, hashes e números — nunca payload, RN-06), `new_correlation_id`,
