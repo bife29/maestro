@@ -16,6 +16,7 @@ hide:
 <a class="mx-btn mx-btn--primary" href="observatorio/">Ver o observatório ao vivo</a>
 <a class="mx-btn" href="conhecimento/">Perguntar à base de conhecimento</a>
 <a class="mx-btn" href="mcp/">Chamar as tools MCP</a>
+<a class="mx-btn" href="revisao/">Ver o agente de revisão</a>
 <a class="mx-btn" href="https://github.com/bife29/maestro">Código no GitHub</a>
 <a class="mx-btn" href="https://github.com/bife29/maestro/releases/latest">Release v0.1.0</a>
 </div>
@@ -68,13 +69,19 @@ DORA de FastAPI, Pydantic, Ruff, mkdocs-material, httpx e do próprio Maestro �
 </div>
 
 <div class="mx-card" markdown>
-### � Servidor MCP auditado
+### 🔌 Servidor MCP auditado
 Seis tools somente-leitura expostas a VS Code e Claude por **allow-list** (`tools.yaml`); cada chamada deixa uma linha **append-only** com hash do input. Chame as tools no navegador e veja a trilha nascer.
 [Experimentar →](mcp/)
 </div>
 
 <div class="mx-card" markdown>
-### �📜 Governança como código
+### 🔍 Agente de revisão governado
+`maestro review PR-07`: gate de porte antes do modelo, trechos da KB como fundamento, saída validada por schema, parecer com aviso de IA e **dry-run por padrão**. Publicar exige `--confirm`; 32 ataques de prompt-injection rodam em CI.
+[Como funciona →](revisao/)
+</div>
+
+<div class="mx-card" markdown>
+### 📜 Governança como código
 Constitution com 12 princípios, baseline de requisitos não-funcionais para plataformas com IA e trilha de decisões (SPEC/PLAN/TASKS) pública.
 [Governança →](governanca/)
 </div>
@@ -87,11 +94,12 @@ Constitution com 12 princípios, baseline de requisitos não-funcionais para pla
 git clone https://github.com/bife29/maestro && cd maestro
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-maestro demo        # seed → métricas DORA → fluxo de PR → 4 gráficos → kb index → kb ask
+maestro demo        # seed → métricas DORA → fluxo de PR → 4 gráficos → kb index → kb ask → review PR-07
 ```
 
 Dados sintéticos (`atlas-*`), determinísticos, sem credencial. Para medir repositórios públicos reais:
 `MAESTRO_DEVOPS__PROVIDER=github_public maestro observe`. Para perguntar à base: `maestro kb ask "rotação de chave derrubou o login"`.
+Para ver o agente recusar uma PR grande sem chamar modelo: `maestro review PR-13`.
 
 ## Competências demonstradas
 
@@ -105,7 +113,8 @@ Dados sintéticos (`atlas-*`), determinísticos, sem credencial. Para medir repo
 | Spec-Driven Development para agentes | `specs/` · `AGENTS.md` | ✅ |
 | RAG / base de conhecimento (SQLite FTS5, chunking por heading, citações) | `domain/knowledge.py` · `infrastructure/kb/` · [busca ao vivo](conhecimento/) | ✅ |
 | MCP server com allow-list e auditoria append-only | `presentation/mcp/` · `infrastructure/audit/` · [playground](mcp/) | ✅ |
-| Agente de code review governado | fase 4 | ⏳ |
+| Agente de code review governado (gate, schema, política, dry-run, publicação idempotente) | `domain/review.py` · `application/review.py` · [como funciona](revisao/) | ✅ |
+| Segurança de agentes (prompt-injection suite, redação de eco do prompt, identidade própria para publicar) | `tests/security/test_prompt_injection.py` · `prompts/` | ✅ |
 
 !!! note "Nenhum dado real de qualquer organização"
     Repositórios, pessoas, incidentes e documentos do demo são sintéticos. O observatório usa apenas

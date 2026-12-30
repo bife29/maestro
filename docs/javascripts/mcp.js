@@ -153,7 +153,7 @@
   function cliEquivalent(name, args) {
     switch (name) {
       case "list_repositories": return "maestro observe  (ou provider local: maestro metrics dora)";
-      case "get_pull_request": return `maestro review ${args.pull_request_id || "<id>"}  (fase 4)`;
+      case "get_pull_request": return `maestro review ${args.pull_request_id || "<id>"}`;
       case "dora_metrics": return `maestro metrics dora -m ${args.months ?? 12}${args.repository ? ` -r ${args.repository}` : ""} --json`;
       case "kb_search": return `maestro kb ask "${args.query || ""}" -k ${args.k ?? 5}${args.project ? ` -p ${args.project}` : ""}${args.topic ? ` -t ${args.topic}` : ""} --json`;
       case "kb_status": return "maestro kb status";
