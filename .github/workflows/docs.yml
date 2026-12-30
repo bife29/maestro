@@ -49,11 +49,12 @@ jobs:
             echo "no history branch — using the JSON committed in main"
           fi
 
-      - name: Export knowledge base and MCP manifest for the wiki (regenerated every build)
+      - name: Export knowledge base, MCP manifest and review prompts for the wiki (regenerated every build)
         run: |
           maestro seed
           maestro kb export --out docs/data/kb.json
           python -c "import yaml,json;json.dump(yaml.safe_load(open('src/maestro/presentation/mcp/tools.yaml',encoding='utf8')),open('docs/data/tools.json','w',encoding='utf8'),ensure_ascii=False,indent=1)"
+          python -c "import json,pathlib;p=pathlib.Path('src/maestro/prompts');raw=p.joinpath('code_review.system.md').read_text(encoding='utf8');meta,_,body=raw.partition('\n---\n');ver=next((l.split(':',1)[1].strip() for l in meta.splitlines() if l.startswith('prompt_version:')),'unversioned');json.dump({'version':ver,'system':body.strip(),'user_template':p.joinpath('code_review.user.md.j2').read_text(encoding='utf8')},open('docs/data/prompts.json','w',encoding='utf8'),ensure_ascii=False,indent=1)"
 
       - name: Build site
         run: mkdocs build --strict
